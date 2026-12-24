@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import Stardust from "@/components/Stardust.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Layout from "@/layouts/Layout.astro";
@@ -48,6 +49,7 @@ const postsUrl = getRelativeLocaleUrl(locale, "posts");
         }
         <b></b><b></b><b></b>
       </div>
+      <Stardust />
       <div class="garden-width">
         <p class="eyebrow">Digital Garden</p>
         <h1>Learn <em>Everything</em></h1>

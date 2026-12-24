@@ -2,6 +2,7 @@
 import { type CollectionEntry, getCollection, render } from "astro:content";
 import { postScene } from "@/utils/postScene";
 import PostLayout from "@/layouts/PostLayout.astro";
+import Stardust from "@/components/Stardust.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Datetime from "@/components/Datetime.astro";
@@ -120,10 +121,17 @@ const ogImage = ogImageUrl
     data-pagefind-body
   >
     <header class="border-border/80 border-b pb-6">
-      <picture class="post-horizon" aria-hidden="true">
-        <source media="(min-width: 660px)" srcset={wide.src} />
-        <img src={image.src} width={image.width} height={image.height} alt="" />
-      </picture>
+      <div class="post-horizon" aria-hidden="true">
+        <picture>
+          <source media="(min-width: 660px)" srcset={wide.src} />
+          <img
+            src={image.src}
+            width={image.width}
+            height={image.height}
+            alt=""
+          />
+        </picture><Stardust />
+      </div>
       <h1
         style={{ viewTransitionName: toTransitionName(post.id) }}
         class="text-foreground text-2xl font-bold tracking-tight sm:text-[1.75rem] sm:leading-snug"
