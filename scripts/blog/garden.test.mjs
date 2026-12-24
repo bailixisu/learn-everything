@@ -20,7 +20,7 @@ test("hero uses a smaller mobile asset and prioritizes the first paint", () => {
 test("lazy article covers match their destination artwork and palette", () => {
   const cards = [
     ...home.matchAll(
-      /<a href="([^"]+)" class="folio post-scene" style="([^"]+)">\s*<picture>\s*(?:<source[^>]*srcset="([^"]+)">\s*)?<img src="([^"]+)"([^>]*)>/g
+      /<a href="([^"]+)" class="folio post-scene" style="([^"]+)"[^>]*>\s*<picture>\s*(?:<source[^>]*srcset="([^"]+)">\s*)?<img src="([^"]+)"([^>]*)>/g
     ),
   ];
   assert.ok(cards.length);
@@ -40,4 +40,15 @@ test("lazy article covers match their destination artwork and palette", () => {
     assert.notEqual(wide, image);
     assert.ok(statSync(join("dist", wide)).size < 45000);
   }
+});
+
+test("article navigation swaps immediately and limits viewport prefetch", () => {
+  assert.match(home, /name="astro-view-transitions-fallback" content="swap"/);
+  const cards = home.match(/<a [^>]*class="folio post-scene"[^>]*>/g);
+  const eager = cards.filter(card =>
+    card.includes('data-astro-prefetch="viewport"')
+  );
+  assert.deepEqual(eager, [cards[0]]);
+  const article = page(decodeURI(cards[0].match(/href="([^"]+)"/)[1]));
+  assert.match(article, /<a [^>]*data-astro-prefetch="viewport"[^>]*>/);
 });

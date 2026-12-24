@@ -25,6 +25,7 @@ const t = useTranslations(locale);
   {
     prevPost && (
       <a
+        data-astro-prefetch="viewport"
         href={getPostUrl(prevPost.id, prevPost.filePath, locale)}
         class="flex w-full gap-1 hover:opacity-75"
       >
@@ -39,6 +40,7 @@ const t = useTranslations(locale);
   {
     nextPost && (
       <a
+        data-astro-prefetch="viewport"
         href={getPostUrl(nextPost.id, nextPost.filePath, locale)}
         class="flex w-full justify-end gap-1 text-end hover:opacity-75 sm:col-start-2"
       >

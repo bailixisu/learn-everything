@@ -37,6 +37,7 @@ const t = useTranslations(Astro.currentLocale);
 
 <script is:inline data-astro-rerun>
   function backToTop() {
+    const progressBar = document.getElementById("reading-progress");
     const rootElement = document.documentElement;
     const btnContainer = document.querySelector("#btt-btn-container");
     const backToTopBtn = document.querySelector("[data-button='back-to-top']");
@@ -54,14 +55,16 @@ const t = useTranslations(Astro.currentLocale);
     function handleScroll() {
       const scrollTotal = rootElement.scrollHeight - rootElement.clientHeight;
       const scrollTop = rootElement.scrollTop;
-      const scrollPercent = Math.floor((scrollTop / scrollTotal) * 100);
+      const fraction = scrollTotal > 0 ? scrollTop / scrollTotal : 0;
+      const scrollPercent = Math.floor(fraction * 100);
+      if (progressBar) progressBar.style.width = fraction * 100 + "%";
 
       progressIndicator.style.setProperty(
         "background-image",
         `conic-gradient(var(--accent), var(--accent) ${scrollPercent}%, transparent ${scrollPercent}%)`
       );
 
-      const isVisible = scrollTop / scrollTotal > 0.3;
+      const isVisible = fraction > 0.3;
 
       if (isVisible !== lastVisible) {
         btnContainer.classList.toggle("opacity-100", isVisible);
@@ -72,16 +75,24 @@ const t = useTranslations(Astro.currentLocale);
       }
     }
 
-    let ticking = false;
-    document.addEventListener("scroll", () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          handleScroll();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    });
+    let frame;
+    function scheduleUpdate() {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        handleScroll();
+      });
+    }
+    scheduleUpdate();
+    document.addEventListener("scroll", scheduleUpdate);
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        document.removeEventListener("scroll", scheduleUpdate);
+        cancelAnimationFrame(frame);
+      },
+      { once: true }
+    );
   }
   backToTop();
 </script>
