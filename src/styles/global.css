@@ -185,7 +185,9 @@
   overflow: hidden;
   border-radius: 16px;
   margin-bottom: 24px;
-  height: clamp(146px, 33vw, 293px);
+  position: relative;
+  display: block;
+  aspect-ratio: 2.15;
 }
 .post-horizon img {
   width: 100%;
@@ -193,12 +195,50 @@
   object-fit: cover;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .post-horizon:before,
+  .post-horizon:after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 8%;
+    left: 42%;
+    width: 24%;
+    height: 2px;
+    background: linear-gradient(90deg, white, transparent);
+    transform: rotate(-23deg);
+    opacity: 0;
+    animation: streak 6s linear infinite;
+  }
+  .post-horizon:after {
+    left: 88%;
+    top: 18%;
+    animation-delay: -3s;
+  }
   .post-horizon img {
-    animation: drift 24s alternate ease-in-out infinite;
+    animation: drift 12s alternate ease-in-out infinite;
   }
 }
 @keyframes drift {
   to {
     transform: scale(1.08);
+  }
+}
+
+@media (min-width: 660px) {
+  .post-horizon {
+    aspect-ratio: 1480/512;
+  }
+}
+@keyframes streak {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.96;
+  }
+  27%,
+  100% {
+    opacity: 0;
+    transform: rotate(-23deg) translateX(-200%);
   }
 }

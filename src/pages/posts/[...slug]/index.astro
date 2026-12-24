@@ -74,7 +74,7 @@ const {
   hideEditPost,
 } = post.data;
 
-const { image, style } = postScene(post.id);
+const { image, wide, style } = postScene(post.id);
 const { Content } = await render(post);
 
 let ogImageUrl: string | undefined;
@@ -120,9 +120,10 @@ const ogImage = ogImageUrl
     data-pagefind-body
   >
     <header class="border-border/80 border-b pb-6">
-      <div class="post-horizon" aria-hidden="true">
+      <picture class="post-horizon" aria-hidden="true">
+        <source media="(min-width: 660px)" srcset={wide.src} />
         <img src={image.src} width={image.width} height={image.height} alt="" />
-      </div>
+      </picture>
       <h1
         style={{ viewTransitionName: toTransitionName(post.id) }}
         class="text-foreground text-2xl font-bold tracking-tight sm:text-[1.75rem] sm:leading-snug"

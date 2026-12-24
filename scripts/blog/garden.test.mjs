@@ -29,5 +29,10 @@ test("lazy article covers match their destination artwork and palette", () => {
     const post = page(decodeURI(url));
     assert.ok(post.includes(palette), url);
     assert.ok(post.includes(image), url);
+    const wide = post.match(
+      /<picture class="post-horizon"[^>]*>\s*<source[^>]+srcset="([^"]+)"/
+    )[1];
+    assert.notEqual(wide, image);
+    assert.ok(statSync(join("dist", wide)).size < 45000);
   }
 });

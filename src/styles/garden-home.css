@@ -328,7 +328,7 @@ body:has(.sky) footer {
 @media (max-width: 640px) {
   .sky {
     align-items: end;
-    min-height: max(565px, calc(77vw + 295px));
+    min-height: max(577px, calc(77vw + 307px));
     padding: 0 0 26px;
   }
   .stars {
@@ -350,7 +350,7 @@ body:has(.sky) footer {
   }
   .sky h1 {
     font-size: min(18vw, 85px);
-    margin: 16px 0 24px;
+    margin: 16px 0 36px;
   }
   .intro {
     font-size: 14px;
