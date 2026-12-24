@@ -20,11 +20,16 @@ test("hero uses a smaller mobile asset and prioritizes the first paint", () => {
 test("lazy article covers match their destination artwork and palette", () => {
   const cards = [
     ...home.matchAll(
-      /<a href="([^"]+)" class="folio post-scene" style="([^"]+)">\s*<img src="([^"]+)"([^>]*)>/g
+      /<a href="([^"]+)" class="folio post-scene" style="([^"]+)">\s*<picture>\s*(?:<source[^>]*srcset="([^"]+)">\s*)?<img src="([^"]+)"([^>]*)>/g
     ),
   ];
   assert.ok(cards.length);
-  for (const [, url, palette, image, attrs] of cards) {
+  for (const [
+    index,
+    [, url, palette, deferred, src, attrs],
+  ] of cards.entries()) {
+    const image = deferred ?? src;
+    assert.equal(src.startsWith("data:"), index > 0);
     assert.match(attrs, /loading="lazy"/);
     const post = page(decodeURI(url));
     assert.ok(post.includes(palette), url);

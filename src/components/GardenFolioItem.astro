@@ -11,8 +11,8 @@ import config from "@/config";
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
-type Props = CollectionEntry<"posts">;
-const { id, data, filePath } = Astro.props;
+type Props = CollectionEntry<"posts"> & { deferCover: boolean };
+const { id, data, filePath, deferCover } = Astro.props;
 const { image, style } = postScene(id);
 const { title, description, pubDatetime, modDatetime, timezone: postTz } = data;
 const postUrl = getPostUrl(id, filePath, Astro.currentLocale);
@@ -25,14 +25,26 @@ const dateLabel = stamp.format("YYYY.M.D");
 
 <li>
   <a href={postUrl} class="folio post-scene" style={style}>
-    <img
-      src={image.src}
-      alt=""
-      width={image.width}
-      height={image.height}
-      loading="lazy"
-      decoding="async"
-    />
+    <picture>
+      {
+        deferCover && (
+          <source
+            media="(min-width: 761px), (scripting: none)"
+            srcset={image.src}
+          />
+        )
+      }
+      <img
+        src={deferCover
+          ? "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+          : image.src}
+        alt=""
+        width={image.width}
+        height={image.height}
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
     <div>
       <p>
         {data.tags[0] && <span>{data.tags[0]}</span>}<time

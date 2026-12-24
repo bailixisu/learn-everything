@@ -77,7 +77,7 @@ const postsUrl = getRelativeLocaleUrl(locale, "posts");
               </div>
               <ol>
                 {entries.map(post => (
-                  <GardenFolioItem {...post} />
+                  <GardenFolioItem {...post} deferCover={post !== recent[0]} />
                 ))}
               </ol>
             </section>
@@ -90,6 +90,31 @@ const postsUrl = getRelativeLocaleUrl(locale, "posts");
 <script>
   document.addEventListener("astro:page-load", () => {
     const home = document.querySelector<HTMLElement>("[data-home-path]");
-    if (home) sessionStorage.setItem("backUrl", home.dataset.homePath!);
+    if (!home) return;
+    sessionStorage.setItem("backUrl", home.dataset.homePath!);
+
+    // Native lazy loading may fetch several screens ahead on mobile.
+    const covers = home.querySelectorAll<HTMLSourceElement>(".folio source");
+    if (!("IntersectionObserver" in window)) {
+      covers.forEach(source => (source.media = "all"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const source = entry.target.querySelector("source");
+          if (source) source.media = "all";
+          observer.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "100px 0px" }
+    );
+    covers.forEach(source => observer.observe(source.parentElement!));
+    document.addEventListener(
+      "astro:before-swap",
+      () => observer.disconnect(),
+      { once: true }
+    );
   });
 </script>
