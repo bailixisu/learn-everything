@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#357266"/>
-  <path d="M18 15v34h28v-7H26V15z" fill="#fff"/>
-  <circle cx="43" cy="20" r="5" fill="#bfe3d8"/>
+<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" fill="#c6b5ff">
+<path d="M20 1Q21 18 35 20Q21 22 20 39Q19 22 5 20Q19 18 20 1"/>
+<ellipse cx="20" cy="20" rx="21" ry="7" transform="rotate(-34 20 20)" fill="none" stroke="#ab95ff" stroke-width="1.6"/>
+<circle cx="31" cy="6" r="2"/>
 </svg>
