@@ -14,7 +14,7 @@ const posts = defineCollection({
       modDatetime: z.date().optional().nullable(),
       title: z.string(),
       featured: z.boolean().optional(),
-      draft: z.boolean().optional(),
+      draft: z.boolean().default(true),
       type: z.enum(["knowledge", "project", "thought"]).default("knowledge"),
       project: z.string().optional(),
       series: z.string().optional(),

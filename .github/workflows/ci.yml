@@ -37,6 +37,9 @@ jobs:
       - name: "🔎 Lint code"
         run: npm run lint
 
+      - name: Test blog workflow
+        run: npm run test:blog
+
       - name: "📝 Checking code format"
         run: npm run format:check
 

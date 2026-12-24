@@ -14,6 +14,8 @@
     "format:check": "prettier --check .",
     "format": "prettier --write .",
     "lint": "eslint .",
+    "new:post": "node scripts/blog/new-post.mjs",
+    "test:blog": "node --test scripts/blog/*.test.mjs",
     "check:post": "node scripts/blog/check-post.mjs",
     "verify:deploy": "node scripts/blog/verify-deploy.mjs"
   },

@@ -3,6 +3,12 @@ import path from "node:path";
 import { parse } from "yaml";
 
 export const POSTS_DIR = "src/content/posts";
+export const TYPE_BY_DIR = {
+  knowledge: "knowledge",
+  projects: "project",
+  thoughts: "thought",
+};
+export const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const SITE_URL = "https://bailixisu.com";
 
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;

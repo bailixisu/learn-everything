@@ -8,18 +8,14 @@ import path from "node:path";
 import { parse } from "yaml";
 import {
   POSTS_DIR,
+  TYPE_BY_DIR,
+  KEBAB,
   postUrl,
   print,
   readPost,
   relativePostPath,
 } from "./post-meta.mjs";
 
-const TYPE_BY_DIR = {
-  knowledge: "knowledge",
-  projects: "project",
-  thoughts: "thought",
-};
-const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const RASTER = /\.(png|jpe?g)$/i;
 const IMAGE_LIMIT = 500 * 1024;
 // Must match `posts.scheduledPostMargin` in astro-paper.config.ts.
@@ -42,7 +38,7 @@ const LOCAL_LINK =
   /(?<!!)\[[^\]]*\]\(\s*(\.{1,2}\/[^)\s#]+\.mdx?)(?:#[^)\s]*)?/g;
 const FENCE = /^\s*(```|~~~)/;
 
-/** True when origin/main already has this file with `draft` not set to true. */
+/** True when origin/main already has this file with explicit publication. */
 function publishedOnRemote(rel) {
   try {
     const source = execFileSync(
@@ -51,7 +47,7 @@ function publishedOnRemote(rel) {
       { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
     );
     const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(source);
-    return Boolean(match) && parse(match[1])?.draft !== true;
+    return Boolean(match) && parse(match[1])?.draft === false;
   } catch {
     return false;
   }
@@ -77,12 +73,16 @@ function checkLocation(rel, data, issues) {
 
 function checkFrontmatter(rel, data, publish, issues) {
   for (const key of ["title", "description", "pubDatetime"]) {
-    if (!data[key]) issues.error(0, `frontmatter 缺少 ${key}`);
+    if (!String(data[key] ?? "").trim())
+      issues.error(0, `frontmatter 缺少 ${key}`);
   }
   if (!publish) return;
   if (data.draft !== false) issues.error(0, "发布检查要求 draft: false");
   const pub = new Date(data.pubDatetime).getTime();
-  if (Number.isNaN(pub)) return;
+  if (Number.isNaN(pub)) {
+    issues.error(0, "pubDatetime 不是有效时间");
+    return;
+  }
   const now = Date.now();
   if (pub - SCHEDULE_MARGIN > now) {
     issues.error(0, "pubDatetime 在未来，生产构建会隐藏这篇文章");
@@ -172,6 +172,7 @@ function checkPost(file, publish) {
       print(`  draft：${post.data.draft ?? "未设置"}`);
       checkLocation(rel, post.data, issues);
       checkFrontmatter(rel, post.data, publish, issues);
+      if (publish && !post.body.trim()) issues.error(0, "发布前请填写正文");
     }
     checkBody(file, post, issues);
   }
