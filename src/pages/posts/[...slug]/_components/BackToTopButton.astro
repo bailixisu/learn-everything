@@ -55,7 +55,8 @@ const t = useTranslations(Astro.currentLocale);
     function handleScroll() {
       const scrollTotal = rootElement.scrollHeight - rootElement.clientHeight;
       const scrollTop = rootElement.scrollTop;
-      const fraction = scrollTotal > 0 ? scrollTop / scrollTotal : 0;
+      const fraction =
+        scrollTotal > 0 ? Math.max(0, Math.min(1, scrollTop / scrollTotal)) : 0;
       const scrollPercent = Math.floor(fraction * 100);
       if (progressBar) progressBar.style.width = fraction * 100 + "%";
 
