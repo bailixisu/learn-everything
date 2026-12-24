@@ -1,5 +1,45 @@
 @plugin "@tailwindcss/typography";
 
+.post-scene .app-prose {
+  font-family:
+    Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC",
+    "Noto Serif SC", STSong, SimSun, serif;
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
+  line-height: 1.9;
+  line-break: strict;
+  overflow-wrap: anywhere;
+
+  > p {
+    margin-block: 1em;
+    text-wrap: pretty;
+  }
+
+  :is(h2, h3, h4) {
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+
+  :is(h3, h4, table, figcaption, summary) {
+    @apply font-app;
+  }
+
+  h3 {
+    font-style: normal;
+  }
+
+  blockquote:not(.callout) {
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.8;
+  }
+
+  :is(table, pre) {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    overflow-wrap: normal;
+  }
+}
+
 @layer base {
   /* ===== Override default Tailwind Typography styles ===== */
   .app-prose {
