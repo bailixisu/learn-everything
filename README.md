@@ -13,7 +13,21 @@ npm run dev
 
 ## 写一篇文章
 
-在 `src/content/posts/` 新建 `.md` 或 `.mdx` 文件：
+选一种路径创建本地 Markdown 草稿。路径用小写英文、数字和连字符，尽量复用已有主题；它决定了文章网址。
+
+```bash
+npm run new:post -- thoughts/my-note "一篇随笔"
+npm run new:post -- knowledge/math/my-note "学习笔记"
+npm run new:post -- projects/my-app/my-note "项目日志"
+```
+
+1. 打开命令输出的文件，填好摘要（`description`）、标签和正文。配图用 `![说明](./my-note-assets/diagram.webp)`。
+2. 运行 `npm run dev`，打开命令提示的本地地址。用 `npm run check:post -- src/content/posts/thoughts/my-note.md` 检查文章（替换为自己的路径）。
+3. **确定发布后**才设 `draft: false`，将 `pubDatetime` 更新为实际发布时间（东八区），在检查命令后加 `--publish` 再检查，运行 `npm run build`。只提交确认公开的文章和配图；草稿标记不保护公开仓库里的源码。
+
+合入 main 部署后，文章自动进入文章列表、标签、归档、RSS、站点地图和搜索，最近文章出现在首页，无需改页面。搜索索引在构建时更新，不是本地实时预览。
+
+也可以直接在 `src/content/posts/` 下新建 `.md` 或 `.mdx`，例如 `thoughts/my-note.md`：
 
 ```md
 ---
@@ -21,7 +35,8 @@ title: "文章标题"
 description: "一句话摘要"
 pubDatetime: 2026-09-11T12:00:00+08:00
 featured: false
-draft: false
+draft: true
+type: thought
 tags:
   - 学习笔记
 ---
@@ -30,7 +45,7 @@ tags:
 ```
 
 - `featured: true`：显示在首页精选区域
-- `draft: true`：构建时不发布
+- `draft: true` 或省略该字段：仅开发预览，不生成生产文章页
 - 图片建议放在文章旁边，使用相对路径引用
 - 文件夹名前加 `_` 可以只用于整理，不进入文章 URL
 
