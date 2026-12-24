@@ -242,3 +242,29 @@
     transform: rotate(-23deg) translateX(-200%);
   }
 }
+
+.brand {
+  font:
+    italic 700 1.55rem/1.35 Georgia,
+    serif;
+}
+.post-scene h1,
+.folio h3,
+.post-scene .app-prose h2 {
+  font-family: Georgia, "Songti SC", "Noto Serif CJK SC", "STSong", serif;
+  letter-spacing: 0.015em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand svg {
+    transition: transform 0.7s var(--ease-out-expo);
+  }
+  .brand:is(:hover, :focus-visible) svg {
+    transform: rotate(150deg) scale(1.15);
+  }
+  .post-horizon img {
+    transition: filter 0.55s;
+  }
+  .post-horizon:hover img {
+    filter: brightness(1.14) saturate(1.25);
+  }
+}

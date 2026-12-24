@@ -5,11 +5,15 @@
   font-weight: 600;
 }
 @font-face {
-  font-family: Garden;
+  font-family: Signature;
   src: url("../assets/everything.woff2?inline");
   font-display: swap;
-  font-style: italic;
-  font-weight: 600;
+  font-weight: 400;
+}
+@font-face {
+  font-family: Brush;
+  src: url("../assets/brush.woff2");
+  font-display: swap;
 }
 .garden-width,
 body:has(.sky) footer {
@@ -77,21 +81,38 @@ body:has(.sky) footer {
   font:
     600 clamp(90px, 8vw, 144px)/0.9 Garden,
     serif;
-  letter-spacing: -0.04em;
-  margin: 18px 0 32px;
+  letter-spacing: -0.025em;
+  width: max-content;
+  margin: 18px 0 38px;
 }
 .sky em {
   display: block;
   width: max-content;
-  background: linear-gradient(115deg, #e3dbff, #b39aff 46%, #f7beda);
+  font:
+    400 1em/1 Signature,
+    cursive;
+  letter-spacing: normal;
+  background: linear-gradient(
+    115deg,
+    #e3dbff,
+    #b39aff 24%,
+    #f7beda 48%,
+    white 67%,
+    #b39aff 85%
+  );
+  background-size: 200% 100%;
   background-clip: text;
   color: transparent;
-  padding: 0 0.08em 0.24em 0;
-  margin-bottom: -0.24em;
+  padding: 0.16em 0.22em 0.32em 0.08em;
+  margin: -0.07em 0 -0.32em -0.08em;
 }
 .intro {
-  color: #d1cfe4;
-  letter-spacing: 0.12em;
+  color: #e7e1fa;
+  font:
+    400 clamp(18px, 1.7vw, 25px)/1.5 Brush,
+    KaiTi,
+    cursive;
+  letter-spacing: 0.06em;
 }
 .actions,
 .actions a,
@@ -134,8 +155,10 @@ body:has(.sky) footer {
   margin-bottom: 24px;
 }
 .shelf-heading h2 {
-  font-size: 24px;
-  font-weight: 600;
+  font:
+    400 31px/1.3 Brush,
+    KaiTi,
+    serif;
   letter-spacing: 0.08em;
 }
 .shelf-heading h2:before {
@@ -162,6 +185,11 @@ body:has(.sky) footer {
   background: var(--surface-elevated);
   border: 1px solid var(--border);
   border-radius: 16px;
+  overflow: hidden;
+}
+.folio picture {
+  display: block;
+  position: relative;
   overflow: hidden;
 }
 .folio img {
@@ -263,7 +291,52 @@ body:has(.sky) footer {
       transform 0.35s ease,
       border-color 0.35s;
   }
-  .folio:hover {
+  .sky em {
+    transition:
+      background-position 0.85s ease,
+      transform 0.6s ease;
+  }
+  .sky h1:hover em {
+    background-position: 100% 50%;
+    transform: translateX(0.06em) rotate(-2deg);
+  }
+  .actions a:first-child {
+    position: relative;
+    overflow: hidden;
+    transition:
+      box-shadow 0.4s,
+      transform 0.4s;
+  }
+  .actions a:first-child:is(:hover, :focus-visible) {
+    box-shadow: 0 0 28px #bc90ff99;
+    transform: translateY(-3px);
+  }
+  .actions a:first-child:before,
+  .folio picture:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      #fff5,
+      transparent 70%
+    );
+    transform: translateX(-110%);
+    pointer-events: none;
+  }
+  .actions a:first-child:is(:hover, :focus-visible):before,
+  .folio:is(:hover, :focus-visible) picture:after {
+    transform: translateX(110%);
+    transition: transform 0.85s ease;
+  }
+  .folio img {
+    transition: transform 0.85s var(--ease-out-expo);
+  }
+  .folio:is(:hover, :focus-visible) img {
+    transform: scale(1.08);
+  }
+  .folio:is(:hover, :focus-visible) {
     transform: translateY(-5px);
     border-color: var(--accent);
   }
@@ -313,7 +386,7 @@ body:has(.sky) footer {
     z-index: -1;
   }
   .sky h1 {
-    font-size: 10vw;
+    font-size: 9vw;
   }
 }
 @media (max-width: 760px) {
@@ -328,7 +401,7 @@ body:has(.sky) footer {
 @media (max-width: 640px) {
   .sky {
     align-items: end;
-    min-height: max(577px, calc(77vw + 307px));
+    min-height: max(577px, calc(77vw + 335px));
     padding: 0 0 26px;
   }
   .stars {
@@ -349,11 +422,11 @@ body:has(.sky) footer {
     background: linear-gradient(0deg, var(--background), transparent 4%);
   }
   .sky h1 {
-    font-size: min(18vw, 85px);
+    font-size: min(17.5vw, 85px);
     margin: 16px 0 36px;
   }
   .intro {
-    font-size: 14px;
+    font-size: min(5vw, 20px);
   }
   .actions {
     margin-top: 22px;
@@ -362,7 +435,7 @@ body:has(.sky) footer {
     display: none;
   }
   .shelf-heading h2 {
-    font-size: 21px;
+    font-size: 26px;
   }
   .shelf ol {
     gap: 22px;

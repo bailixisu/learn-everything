@@ -35,7 +35,7 @@ test("lazy article covers match their destination artwork and palette", () => {
     assert.ok(post.includes(palette), url);
     assert.ok(post.includes(image), url);
     const wide = post.match(
-      /<picture class="post-horizon"[^>]*>\s*<source[^>]+srcset="([^"]+)"/
+      /<div class="post-horizon"[^>]*>\s*<picture>\s*<source[^>]+srcset="([^"]+)"/
     )[1];
     assert.notEqual(wide, image);
     assert.ok(statSync(join("dist", wide)).size < 45000);
