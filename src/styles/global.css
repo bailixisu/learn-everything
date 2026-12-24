@@ -138,3 +138,67 @@
       transparent 60%
     );
 }
+
+.site-header-bar > div {
+  max-width: 1180px;
+  width: 84%;
+  padding-inline: 0;
+}
+.brand {
+  letter-spacing: -0.035em;
+}
+.nav-link.active-nav {
+  text-decoration: none;
+}
+.post-scene {
+  --accent: var(--day);
+}
+[data-theme="dark"] .post-scene {
+  --accent: var(--night);
+}
+.post-scene .app-prose h2 {
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: 0.65em;
+}
+.post-scene .app-prose a {
+  color: var(--accent);
+}
+@media (max-width: 1000px) {
+  .site-header-bar > div {
+    width: 90%;
+  }
+}
+@media (max-width: 639px) {
+  #menu-items {
+    position: absolute;
+    right: 5%;
+    top: 48px;
+    background: var(--surface-elevated);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 10px 36px #08081745;
+  }
+}
+.post-horizon {
+  overflow: hidden;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  height: clamp(146px, 33vw, 293px);
+}
+.post-horizon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .post-horizon img {
+    animation: drift 24s alternate ease-in-out infinite;
+  }
+}
+@keyframes drift {
+  to {
+    transform: scale(1.08);
+  }
+}

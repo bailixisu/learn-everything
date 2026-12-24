@@ -11,36 +11,37 @@
   --color-surface-elevated: var(--surface-elevated);
   --color-hero-glow: var(--hero-glow);
   --font-app:
-    "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei",
+    system-ui, sans-serif;
   --font-display: var(--font-app);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Light theme — warm paper & ink-green */
+/* Light theme — lavender mist */
 :root,
 [data-theme="light"] {
-  --background: #f3f0e8;
-  --foreground: #1a1d1b;
-  --accent: #3a5f52;
+  --background: #f7f7fc;
+  --foreground: #191a32;
+  --accent: #6944b4;
   --accent-foreground: #f7fbf9;
-  --muted: #e6ebe8;
-  --muted-foreground: #5c6963;
-  --border: #d8ddd9;
+  --muted: #eeecf7;
+  --muted-foreground: #61627a;
+  --border: #deddea;
   --surface: #ffffffcc;
   --surface-elevated: #ffffff;
-  --hero-glow: #3d8b7424;
+  --hero-glow: #8973cb24;
 }
 
 /* Dark theme — night garden */
 [data-theme="dark"] {
-  --background: #101311;
-  --foreground: #e8ebe6;
-  --accent: #7ab8a8;
-  --accent-foreground: #0c1613;
-  --muted: #252d2a;
-  --muted-foreground: #9aa8a2;
-  --border: #333d39;
-  --surface: #1a211e99;
-  --surface-elevated: #1e2623;
-  --hero-glow: #6ec4b018;
+  --background: #090b19;
+  --foreground: #f2f1ff;
+  --accent: #c3aeff;
+  --accent-foreground: #13112a;
+  --muted: #22243a;
+  --muted-foreground: #adaec9;
+  --border: #292c43;
+  --surface: #14172d99;
+  --surface-elevated: #121528;
+  --hero-glow: #9576ff22;
 }

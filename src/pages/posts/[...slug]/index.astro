@@ -1,5 +1,6 @@
 ---
 import { type CollectionEntry, getCollection, render } from "astro:content";
+import { postScene } from "@/utils/postScene";
 import PostLayout from "@/layouts/PostLayout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
@@ -73,6 +74,7 @@ const {
   hideEditPost,
 } = post.data;
 
+const { image, style } = postScene(post.id);
 const { Content } = await render(post);
 
 let ogImageUrl: string | undefined;
@@ -111,12 +113,16 @@ const ogImage = ogImageUrl
   <main
     id="main-content"
     class:list={[
-      "app-layout pb-10",
+      "app-layout post-scene pb-10",
       { "pt-6": !config.features.showBackButton },
     ]}
+    style={style}
     data-pagefind-body
   >
     <header class="border-border/80 border-b pb-6">
+      <div class="post-horizon" aria-hidden="true">
+        <img src={image.src} width={image.width} height={image.height} alt="" />
+      </div>
       <h1
         style={{ viewTransitionName: toTransitionName(post.id) }}
         class="text-foreground text-2xl font-bold tracking-tight sm:text-[1.75rem] sm:leading-snug"
