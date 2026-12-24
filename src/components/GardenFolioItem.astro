@@ -24,7 +24,12 @@ const dateLabel = stamp.format("YYYY.M.D");
 ---
 
 <li>
-  <a href={postUrl} class="folio post-scene" style={style}>
+  <a
+    href={postUrl}
+    class="folio post-scene"
+    style={style}
+    data-astro-prefetch={deferCover ? undefined : "viewport"}
+  >
     <picture>
       {
         deferCover && (

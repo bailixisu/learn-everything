@@ -104,14 +104,22 @@ const rssHref = getRelativeLocaleUrl(
       })();
     </script>
 
-    <ClientRouter />
+    <ClientRouter fallback="swap" />
   </head>
   <body
     class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"
   >
     <slot />
     <script>
+      import { TransitionBeforeSwapEvent } from "astro:transitions/client";
       import "@/scripts/theme";
+
+      // Keep Astro navigation, but show the new document without a crossfade.
+      document.addEventListener("astro:before-swap", event => {
+        if (event instanceof TransitionBeforeSwapEvent) {
+          event.viewTransition.skipTransition();
+        }
+      });
     </script>
   </body>
 </html>
