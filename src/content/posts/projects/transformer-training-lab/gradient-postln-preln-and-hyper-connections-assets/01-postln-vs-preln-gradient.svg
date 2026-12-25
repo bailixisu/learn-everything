@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="660" viewBox="0 0 1280 660" role="img">
+  <title>Post-LN 与 Pre-LN 的梯度动力学对照：连环除法断流 vs 恒等高速路与深层雪球稀释</title>
+  <defs>
+    <marker id="arr-teal" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0.5 L0,6.5 L8.5,3.5 Z" fill="#087E8B"/>
+    </marker>
+    <marker id="arr-rust" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0.5 L0,6.5 L8.5,3.5 Z" fill="#C85A32"/>
+    </marker>
+    <marker id="arr-slate" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0.5 L0,6.5 L8.5,3.5 Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="660" fill="#F7F8F5"/>
+
+  <g font-family="PingFang SC, Noto Sans CJK SC, -apple-system, sans-serif">
+    <!-- Title -->
+    <text x="44" y="50" font-size="28" font-weight="700" fill="#233444">Post-LN vs Pre-LN：两条残差主干在正向与反向的根本分岔</text>
+    <text x="44" y="80" font-size="17" fill="#526576">LayerNorm 放在残差主干上还是放进旁路里，决定了模型是“浅层锋利但深层断流”，还是“深层不断流但越叠越糊”</text>
+
+    <!-- Left Card: Post-LN -->
+    <rect x="40" y="106" width="584" height="396" rx="16" fill="#FFFFFF" stroke="#E0C3B8" stroke-width="2"/>
+    <rect x="40" y="106" width="584" height="48" rx="16" fill="#FDF1EC"/>
+    <rect x="40" y="138" width="584" height="16" fill="#FDF1EC"/>
+    <text x="64" y="138" font-size="21" font-weight="700" fill="#9E3B18">Post-LN：x(l+1) = LN( x(l) + F(x(l)) )</text>
+
+    <!-- Post-LN flow diagram -->
+    <rect x="70" y="182" width="100" height="54" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="120" y="215" text-anchor="middle" font-size="18" font-weight="600" fill="#233444">x(l)</text>
+
+    <path d="M170,209 L302,209" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arr-slate)"/>
+    <path d="M196,209 L196,294 L224,294" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+
+    <rect x="226" y="266" width="132" height="54" rx="10" fill="#FFF7ED" stroke="#C85A32" stroke-width="1.8"/>
+    <text x="292" y="299" text-anchor="middle" font-size="17" font-weight="600" fill="#9E3B18">子层 F(x)</text>
+
+    <path d="M326,266 L326,232" fill="none" stroke="#C85A32" stroke-width="2" marker-end="url(#arr-rust)"/>
+
+    <circle cx="326" cy="209" r="20" fill="#FFFFFF" stroke="#233444" stroke-width="2.2"/>
+    <text x="326" y="216" text-anchor="middle" font-size="22" font-weight="700" fill="#233444">+</text>
+
+    <path d="M346,209 L392,209" fill="none" stroke="#C85A32" stroke-width="2.8" marker-end="url(#arr-rust)"/>
+
+    <!-- LN Gate blocking trunk -->
+    <rect x="394" y="176" width="114" height="66" rx="10" fill="#FDE8E1" stroke="#C85A32" stroke-width="2.5"/>
+    <text x="451" y="205" text-anchor="middle" font-size="18" font-weight="700" fill="#9E3B18">LayerNorm</text>
+    <text x="451" y="229" text-anchor="middle" font-size="14" fill="#9E3B18">拦在主干道!</text>
+
+    <path d="M508,209 L552,209" fill="none" stroke="#C85A32" stroke-width="2.5" marker-end="url(#arr-rust)"/>
+    <text x="580" y="215" text-anchor="middle" font-size="18" font-weight="600" fill="#233444">x(l+1)</text>
+
+    <!-- Backward arrow on Post-LN -->
+    <path d="M540,168 L178,168" fill="none" stroke="#C85A32" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#arr-rust)"/>
+    <text x="358" y="161" text-anchor="middle" font-size="14" font-weight="600" fill="#C85A32">反向梯度每层除以 √(1 + σ²) ≈ 1.35（连环打折）</text>
+
+    <!-- Post-LN diagnostics -->
+    <rect x="64" y="346" width="536" height="136" rx="12" fill="#FDF8F6" stroke="#EBCBC0" stroke-width="1.4"/>
+    <text x="82" y="376" font-size="17" font-weight="700" fill="#9E3B18">双面效应（4070 实测验证）：</text>
+    <text x="82" y="406" font-size="14.5" fill="#233444">• 正向优势：每层输出重归 std = 1.0，特征清晰锐利（浅层 6L 胜出）</text>
+    <text x="82" y="434" font-size="14.5" fill="#233444">• 反向死穴：64 层连除早层梯度跌至 6×10⁻⁶；32L 纯串行在 BF16 归零</text>
+    <text x="82" y="462" font-size="14.5" fill="#233444">• 浅层保命：靠 Warmup 压小开局支路 + AdamW 千倍托举微弱底层梯度</text>
+
+    <!-- Right Card: Pre-LN -->
+    <rect x="656" y="106" width="584" height="396" rx="16" fill="#FFFFFF" stroke="#B6D6D9" stroke-width="2"/>
+    <rect x="656" y="106" width="584" height="48" rx="16" fill="#E6F4F5"/>
+    <rect x="656" y="138" width="584" height="16" fill="#E6F4F5"/>
+    <text x="680" y="138" font-size="21" font-weight="700" fill="#065F69">Pre-LN：x(l+1) = x(l) + F( LN(x(l)) )</text>
+
+    <!-- Pre-LN flow diagram -->
+    <rect x="686" y="182" width="100" height="54" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="736" y="215" text-anchor="middle" font-size="18" font-weight="600" fill="#233444">x(l)</text>
+
+    <!-- Pure identity highway -->
+    <path d="M786,209 L1068,209" fill="none" stroke="#087E8B" stroke-width="4" marker-end="url(#arr-teal)"/>
+    <text x="930" y="198" text-anchor="middle" font-size="15" font-weight="700" fill="#087E8B">无障碍 +I 恒等高速路</text>
+
+    <!-- Branch with LN inside -->
+    <path d="M812,209 L812,294 L836,294" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+    <rect x="838" y="266" width="102" height="54" rx="10" fill="#E6F4F5" stroke="#087E8B" stroke-width="1.8"/>
+    <text x="889" y="299" text-anchor="middle" font-size="16" font-weight="700" fill="#065F69">LN / RMS</text>
+
+    <path d="M940,294 L966,294" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+    <rect x="968" y="266" width="100" height="54" rx="10" fill="#F0FDF4" stroke="#2E7D5B" stroke-width="1.8"/>
+    <text x="1018" y="299" text-anchor="middle" font-size="17" font-weight="600" fill="#1F5E43">子层 F</text>
+
+    <path d="M1068,294 L1090,294 L1090,231" fill="none" stroke="#087E8B" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+
+    <circle cx="1090" cy="209" r="20" fill="#FFFFFF" stroke="#087E8B" stroke-width="2.4"/>
+    <text x="1090" y="216" text-anchor="middle" font-size="22" font-weight="700" fill="#087E8B">+</text>
+
+    <path d="M1110,209 L1158,209" fill="none" stroke="#087E8B" stroke-width="3" marker-end="url(#arr-teal)"/>
+    <text x="1192" y="215" text-anchor="middle" font-size="18" font-weight="600" fill="#233444">x(l+1)</text>
+
+    <!-- Backward arrow on Pre-LN -->
+    <path d="M1152,168 L792,168" fill="none" stroke="#087E8B" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#arr-teal)"/>
+    <text x="972" y="161" text-anchor="middle" font-size="14" font-weight="600" fill="#087E8B">反向梯度沿 +I 畅通直达第 1 层（不断流）</text>
+
+    <!-- Pre-LN diagnostics -->
+    <rect x="680" y="346" width="536" height="136" rx="12" fill="#F2F9FA" stroke="#C1DEE1" stroke-width="1.4"/>
+    <text x="698" y="376" font-size="17" font-weight="700" fill="#065F69">双面效应（4070 实测验证）：</text>
+    <text x="698" y="406" font-size="14.5" fill="#233444">• 反向优势：百层深网梯度畅通，对 Warmup 与超参容忍度极高</text>
+    <text x="698" y="434" font-size="14.5" fill="#233444">• 正向暗伤：主干只加不除，64 层方差膨胀 8.39×，末层话语权剩 12.5%</text>
+    <text x="698" y="462" font-size="14.5" fill="#233444">• 实测代价：48L 深网单车道严重稀释，盲测译文退化为连环复读</text>
+
+    <!-- Bottom takeaway strip -->
+    <rect x="40" y="528" width="1200" height="98" rx="14" fill="#233444"/>
+    <text x="68" y="564" font-size="19" font-weight="700" fill="#F7F8F5">核心矛盾：单车道残差陷入“要深度稳（Pre-LN）”与“要表征锐（Post-LN）”的二选一死结</text>
+    <text x="68" y="598" font-size="16" fill="#CBD5E1">这就是为什么工业界在 2025–2026 年全面转向“四车道超连接（Hyper-Connections）”：保留 +I 不断流，同时用多条车道与分组归一化消解雪球稀释。</text>
+  </g>
+</svg>
