@@ -2,6 +2,8 @@
 import Layout from "./Layout.astro";
 import config from "@/config";
 import "katex/dist/katex.min.css";
+import wenkai from "@/assets/wenkai.woff2?url";
+import fraunces from "@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url";
 
 type Props = {
   title?: string;
@@ -36,6 +38,14 @@ const structuredData = {
 
 <Layout {title} {description} {ogImage} {canonicalURL}>
   <Fragment slot="head">
+    <link
+      rel="preload"
+      href={fraunces}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href={wenkai} as="font" type="font/woff2" crossorigin />
     <!-- Override og:type for article pages -->
     <meta property="og:type" content="article" />
 
