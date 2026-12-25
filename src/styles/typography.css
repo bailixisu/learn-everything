@@ -11,6 +11,9 @@
 @font-face {
   font-family: "LXGW WenKai";
   src: url("../assets/wenkai.woff2") format("woff2");
+  /* Let the browser request Latin glyphs without waiting for WenKai. */
+  unicode-range:
+    U+2000-206F, U+2E80-9FFF, U+F900-FAFF, U+FF01-FF60, U+20000-323AF;
   font-display: swap;
 }
 
@@ -18,8 +21,8 @@
   font-family:
     "LXGW WenKai", Fraunces, Georgia, "Songti SC", "Noto Serif CJK SC",
     "Source Han Serif SC", "Noto Serif SC", STSong, SimSun, serif;
-  font-size: clamp(1.125rem, 1.0625rem + 0.25vw, 1.1875rem);
-  line-height: 1.85;
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
+  line-height: 1.9;
   line-break: strict;
   overflow-wrap: anywhere;
 
@@ -31,6 +34,12 @@
   :is(h2, h3, h4) {
     line-height: 1.45;
     text-wrap: balance;
+  }
+
+  @media (max-width: 639px) {
+    h2 {
+      font-size: 1.375em;
+    }
   }
 
   :is(h3, h4, table, figcaption, summary) {
