@@ -3,6 +3,7 @@ title: "从梯度账本到四车道超连接：65 组 4070 实测拆解 Post-LN�
 description: "一次改宽 d_model 引发的训练崩盘，如何把我们引向梯度传账、QK-Norm、四路超连接（mHC / iHC / Qwen4 GR）与 16 万双语 26 组层数×数据量双交叉消融；完整记录问题、反直觉翻车与“三根隐形拐杖”的破案过程。"
 ogImage: "./gradient-postln-preln-and-hyper-connections-assets/08-crossover-ablation-4070.webp"
 pubDatetime: 2026-12-25T09:45:00+08:00
+modDatetime: 2026-12-25T10:15:00+08:00
 featured: true
 draft: false
 type: project
@@ -37,7 +38,7 @@ tags:
 | ---------------------- | -------------------------------------------- | -------: | ---------------------------------------------------- | --------------------------------------------------------------------------- |
 | **一、从零初测与复活** | TinyShakespeare 字符模型（10.8M–25.4M）      |     8 组 | 为什么改宽 `d_model` 就死？Warmup 与 Pre-LN 谁居首功 | 宽 Post-LN 死锁在字母频率熵 `3.31`；仅加 Warmup 原地救活至 `1.53`           |
 | **二、LoRA 微调暗雷**  | Qwen2.5-0.5B-Instruct 双语分诊 + 16 通用探针 |    17 组 | 为什么 Loss 降到 `0.0003` 推理却 0% 正确？           | 实证“训错了”比“训崩了”更隐蔽：漏 EOS 串台、未掩码致显存 +55% 与遗忘         |
-| **三、翻译与 QK-Norm** | Tatoeba 中英 2.77 万句，5+5L Enc-Dec（25M）  |     7 组 | 高 LR 注意力爆刺该加硬上限还是 QK-Norm？             | 硬截断 `98.4%` 撞墙归零；QK-Norm 把 `                                       | QK  | `从`14080`压回`15.75` |
+| **三、翻译与 QK-Norm** | Tatoeba 中英 2.77 万句，5+5L Enc-Dec（25M）  |     7 组 | 高 LR 注意力爆刺该加硬上限还是 QK-Norm？             | 硬截断 `98.4%` 撞墙归零；QK-Norm 把注意力峰值从 `14080` 压回 `15.75`        |
 | **四、四车道超连接**   | 同上语料 + 16+16L 深网 + 64L 纯串行探针      |     7 组 | 为什么 `Pre-LN` 深层会变糊，且浅层输给 `Post-LN`？   | 初代 HC 增益飙 `58.91×`；mHC 锁 `1.007×`；80 子层 Qwen4 GR 暴拉 Pre-LN 2.6× |
 | **五、双交叉外科消融** | 16 万多领域长难句，6L–48L × 8k–157k          |    26 组 | 为什么 16+16 `Post-LN` 竟没死？真正临界点在哪？      | 揭穿“三根隐形拐杖”；抓获 ~12 层与 ~1.8 万句双交叉；静态 4 车道零收益        |
 
@@ -69,9 +70,9 @@ $$
 
 把这行公式放进残差块里，**Post-LN** 与 **Pre-LN** 立刻走上两条截然不同的命运轨迹：
 
-![Post-LN 与 Pre-LN 的梯度动力学对照：Post-LN 在残差主干上设置连环除法关卡，Pre-LN 保留无障碍 +I 恒等高速路但积累深层方差雪球](./gradient-postln-preln-and-hyper-connections-assets/01-postln-vs-preln-gradient.svg)
+![Post-LN 与 Pre-LN 残差结构与梯度动力学机理图](./gradient-postln-preln-and-hyper-connections-assets/01-postln-vs-preln-gradient.webp)
 
-_图 1：Post-LN 与 Pre-LN 的正向特征清晰度与反向梯度流对比。单车道残差陷入了“要深度稳（Pre-LN）”与“要每层锐利（Post-LN）”的二选一死结。_
+_图 1：Post-LN 与 Pre-LN 的残差拓扑与梯度动力学对照。左侧 Post-LN 将 LayerNorm 直接置入残差主干，前向每层重置标准差（$\sigma=1.0$），但反向梯度每层连乘 $1/\sqrt{1+\sigma^2}$ 趋近于 0；右侧 Pre-LN 将 LayerNorm 移入旁路，主干保留无障碍 $+I$ 恒等高速路（反向梯度 $\approx 1$），代价是前向主干方差随深度递增（$\sigma \uparrow$）并稀释深层更新。_
 
 | 对比维度         | Post-LN：$x_{l+1} = \text{LN}(x_l + F_l(x_l))$                 | Pre-LN：$x_{l+1} = x_l + F_l(\text{LN}(x_l))$                  |
 | ---------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
@@ -180,9 +181,9 @@ _图 3：7 组中英翻译“造坏曲线再救活”实测。左下子图直观
 
 围绕 **“车道之间怎么跨道混合（$\mathbf{H}_{\text{res}}$）”** 与 **“读写门控做多细”**，四大工业界流派分出了截然不同的路线：
 
-![四车道超连接四大工业界流派架构对照：初代无约束 HC、DeepSeek mHC、腾讯混元 iHC 与阿里 Qwen4 Gated Residuals 的跨道矩阵与读写机制对比](./gradient-postln-preln-and-hyper-connections-assets/02-hyper-connections-four-lineages.svg)
+![四车道超连接统一模板与四大工业界流派（Raw HC、DeepSeek mHC、Hunyuan iHC、Qwen4 GR）架构演进图](./gradient-postln-preln-and-hyper-connections-assets/02-hyper-connections-four-lineages.webp)
 
-_图 4：超连接四大流派的演进脉络。从自由 4×4 矩阵（初代 HC），到数学流形约束（DeepSeek mHC），再到直接砍掉跨道矩阵焊死精确恒等阵 $\mathbf{I}_4$（混元 iHC 与 Qwen4 GR），每一步都踩在梯度守恒与表达上限的刀刃上。_
+_图 4：四车道超连接（Hyper-Connections）统一模板与四大工业界流派演进。上层展示 4 路并行残差主干与 $1\times d$ 子层之间的 Read/Write 调度；下层从左至右依次对比初代 HC（无约束 $4\times 4$ 矩阵，连乘无界）、DeepSeek mHC（Sinkhorn-Knopp 投影至双随机流形 $\mathcal{B}_4$，谱范数 $\le 1$）、腾讯混元 iHC（焊死恒等阵 $\mathbf{I}_4$，仅增 $2.7\%$ 参数的标量读与秩-1 写）与阿里 Qwen4 GR（焊死 $\mathbf{I}_4$，叠加分组 RMSNorm 与 $4d\to r\to 4d$ 逐维门控）。_
 
 几个在读源码时最让我们拍案叫绝的工程细节：
 
@@ -230,9 +231,9 @@ _图 5：超连接四大流派 4070 真机大比武。右上子图当场抓获�
 
 把第 8 轮的模型源码、初始化代码和数据分布逐行扒开后，我们揪出了联手演了那出戏的 **三根隐形拐杖**（图 6）：
 
-![破案图解：揭穿 16+16 Post-LN 没死的三根隐形拐杖——Cross-Attention 跨海大桥、256 窄模型误抄 0.02 缩小灯、以及 2.5 万短句喂不饱复杂门控](./gradient-postln-preln-and-hyper-connections-assets/03-three-invisible-crutches.svg)
+![三根隐形拐杖机理示意图：Cross-Attention 跨桥、初始化尺度失配与语料容量相变](./gradient-postln-preln-and-hyper-connections-assets/03-three-invisible-crutches.webp)
 
-_图 6：复盘三根隐形拐杖。最具欺骗性的是拐杖二：大厂 `d=2048` 模型的 `std=0.02` 经验值，照抄到 `d=256` 窄模型上竟然意外触发了 30 倍+ 的“缩小灯效应”，暗中把 Post-LN 伪装成了 ReZero。_
+_图 6：导致第 8 轮 16+16 层 Post-LN 幸存的“三根隐形拐杖”。（1）Cross-Attention 跨桥从 Encoder 顶层直连 Decoder 各层，将有效串行深度 $L_{\text{eff}}$ 从 32 腰斩至 16；（2）$d=256$ 窄模型沿用大模型 $\sigma=0.02$ 初始化经 SwiGLU 缩放后旁路仅约 $0.03$，令 Post-LN 单层梯度衰减 $1/\sqrt{1+0.03^2}\approx 1.00$，校准至 $\sigma=0.80/\sqrt{d}$ 后还原真实断流；（3）语料规模跨过约 1.8 万句临界点后，4 车道门控走出过拟合区并全面反超单路 Pre-LN。_
 
 1. **拐杖一：`Cross-Attention` 跨海大桥把 32 层腰斩成了 16 层**。`16+16` Encoder-Decoder 不是 32 层单塔，而是“双子塔 + 每层直连天桥”：Decoder 每一层都直接跨接在 Encoder 顶层出口上，梯度根本不需要连穿 32 层才回到源头，真实最长串行链路只有 16 层。
 2. **拐杖二：256 窄模型误抄大厂 `std=0.02` 初始化，意外制造出“30 倍缩小灯”**。很多人写 PyTorch 习惯顺手写 `nn.init.normal_(m.weight, std=0.02)`。这个数字来自 GPT-2 / LLaMA 这种宽模型（比如 $d=2048$）：2048 路信号汇合时幅度按 $\sqrt{2048}\approx 45.2$ 放大，乘以 `0.02` 刚好得 $45.2\times 0.02 \approx 0.90$，总音量维持 `1:1` 不增不减。**可搬到 $d=256$ 窄模型上还照抄 `0.02`**，单层输出就被压成 $\sqrt{256}\times 0.02 = 0.32$，再经过 `SwiGLU` 三个矩阵连乘，开局每层新算出来的旁路信号只剩 **`≈ 0.03`（缩小了 30 倍以上）**！回头看 Post-LN 的梯度除法：正常 `0.9` 旁路每层要除以 $\sqrt{1+0.9^2}\approx 1.35$（狠打七四折），而 `0.03` 旁路每层除以的是 $\sqrt{1+0.03^2}=1.00045 \approx 1$——**等于歪打正着给 Post-LN 发了一张开局免死金牌！**
