@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="548" viewBox="0 0 880 548" role="img" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>同一件商品，三种 PostgreSQL 写法</title><desc>每一行来自三轮独立压测。左侧保留每轮成功量，右侧标出尾延迟的变化。</desc>
+<rect x="1" y="1" width="878" height="546" rx="21" fill="#fafcfd" stroke="#d5e1e6"/>
+<rect x="32" y="29" width="9" height="29" rx="4" fill="#087869" stroke="none"/>
+<text x="55" y="53" font-size="30" font-weight="700" fill="#102f43" text-anchor="start">同一件商品，三种 PostgreSQL 写法</text>
+<text x="843" y="51" font-size="17" font-weight="700" fill="#087869" text-anchor="end" font-family="Menlo, Consolas, monospace">03   /   SQL</text>
+<text x="32" y="91" font-size="21" font-weight="500" fill="#486274" text-anchor="start">每一行来自三轮独立压测。左侧保留每轮成功量，右侧标出尾延迟的变化。</text>
+<path d="M32 112L848 112" fill="none" stroke="#e3ebf0" stroke-width="2"/>
+<text x="35" y="160" font-size="23" font-weight="650" fill="#102f43" text-anchor="start">每秒成功扣减数</text>
+<circle cx="381" cy="151" r="7" fill="#087869"/>
+<text x="394" y="159" font-size="17" font-weight="600" fill="#087869" text-anchor="start">第1轮</text>
+<circle cx="466" cy="151" r="7" fill="#2e5fa6"/>
+<text x="479" y="159" font-size="17" font-weight="600" fill="#2e5fa6" text-anchor="start">第2轮</text>
+<circle cx="551" cy="151" r="7" fill="#985702"/>
+<text x="564" y="159" font-size="17" font-weight="600" fill="#985702" text-anchor="start">第3轮</text>
+<text x="744" y="160" font-size="21" font-weight="600" fill="#102f43" text-anchor="middle">P99 范围</text>
+<path d="M150 188L150 449" fill="none" stroke="#e3ebf0" stroke-width="1.5"/>
+<text x="150" y="474" font-size="17" font-weight="500" fill="#486274" text-anchor="middle">0</text>
+<path d="M249.091 188L249.091 449" fill="none" stroke="#e3ebf0" stroke-width="1.5"/>
+<text x="249.091" y="474" font-size="17" font-weight="500" fill="#486274" text-anchor="middle">5,000</text>
+<path d="M348.182 188L348.182 449" fill="none" stroke="#e3ebf0" stroke-width="1.5"/>
+<text x="348.182" y="474" font-size="17" font-weight="500" fill="#486274" text-anchor="middle">10,000</text>
+<path d="M447.273 188L447.273 449" fill="none" stroke="#e3ebf0" stroke-width="1.5"/>
+<text x="447.273" y="474" font-size="17" font-weight="500" fill="#486274" text-anchor="middle">15,000</text>
+<path d="M546.364 188L546.364 449" fill="none" stroke="#e3ebf0" stroke-width="1.5"/>
+<text x="546.364" y="474" font-size="17" font-weight="500" fill="#486274" text-anchor="middle">20,000</text>
+<text x="35" y="233" font-size="22" font-weight="600" fill="#102f43" text-anchor="start">条件更新</text>
+<path d="M150 226L589 226" fill="none" stroke="#e3ebf0" stroke-width="2"/>
+<path d="M150 208L547.355 208" fill="none" stroke="#087869" stroke-width="3"/>
+<circle cx="547.355" cy="208" r="6" fill="#087869"/>
+<path d="M150 226L541.818 226" fill="none" stroke="#2e5fa6" stroke-width="3"/>
+<circle cx="541.818" cy="226" r="6" fill="#2e5fa6"/>
+<path d="M150 244L528.09 244" fill="none" stroke="#985702" stroke-width="3"/>
+<circle cx="528.09" cy="244" r="6" fill="#985702"/>
+<text x="735" y="233" font-size="20" font-weight="600" fill="#102f43" text-anchor="middle">5.229 ~ 5.590 ms</text>
+<path d="M35 271L844 271" fill="none" stroke="#e3ebf0" stroke-width="1.2"/>
+<text x="35" y="323" font-size="22" font-weight="600" fill="#102f43" text-anchor="start">悲观锁</text>
+<path d="M150 316L589 316" fill="none" stroke="#e3ebf0" stroke-width="2"/>
+<path d="M150 298L341.883 298" fill="none" stroke="#087869" stroke-width="3"/>
+<circle cx="341.883" cy="298" r="6" fill="#087869"/>
+<path d="M150 316L338.864 316" fill="none" stroke="#2e5fa6" stroke-width="3"/>
+<circle cx="338.864" cy="316" r="6" fill="#2e5fa6"/>
+<path d="M150 334L325.916 334" fill="none" stroke="#985702" stroke-width="3"/>
+<circle cx="325.916" cy="334" r="6" fill="#985702"/>
+<text x="735" y="323" font-size="20" font-weight="600" fill="#102f43" text-anchor="middle">10.638 ~ 12.895 ms</text>
+<path d="M35 361L844 361" fill="none" stroke="#e3ebf0" stroke-width="1.2"/>
+<text x="35" y="413" font-size="22" font-weight="600" fill="#102f43" text-anchor="start">乐观锁</text>
+<path d="M150 406L589 406" fill="none" stroke="#e3ebf0" stroke-width="2"/>
+<path d="M150 388L277.328 388" fill="none" stroke="#087869" stroke-width="3"/>
+<circle cx="277.328" cy="388" r="6" fill="#087869"/>
+<path d="M150 406L277.134 406" fill="none" stroke="#2e5fa6" stroke-width="3"/>
+<circle cx="277.134" cy="406" r="6" fill="#2e5fa6"/>
+<path d="M150 424L261.572 424" fill="none" stroke="#985702" stroke-width="3"/>
+<circle cx="261.572" cy="424" r="6" fill="#985702"/>
+<text x="735" y="413" font-size="20" font-weight="600" fill="#b63b3c" text-anchor="middle">63.483 ~ 386.578 ms</text>
+<text x="35" y="518" font-size="20" font-weight="500" fill="#486274" text-anchor="start">同一行、32 条客户端连接、16 条数据库连接。每组约 6 秒，P99 取自 wrk。</text>
+</svg>

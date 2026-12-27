@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="503" viewBox="0 0 880 503" role="img" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>重启后，应该从哪条消息开始？</title><desc>写入进度和消费位点分别保存。下面按事件顺序排列，方框宽度不代表数量。</desc>
+<rect x="1" y="1" width="878" height="501" rx="21" fill="#fafcfd" stroke="#d5e1e6"/>
+<rect x="32" y="29" width="9" height="29" rx="4" fill="#087869" stroke="none"/>
+<text x="55" y="53" font-size="30" font-weight="700" fill="#102f43" text-anchor="start">重启后，应该从哪条消息开始？</text>
+<text x="843" y="51" font-size="17" font-weight="700" fill="#087869" text-anchor="end" font-family="Menlo, Consolas, monospace">04   /   REPLAY</text>
+<text x="32" y="91" font-size="21" font-weight="500" fill="#486274" text-anchor="start">写入进度和消费位点分别保存。下面按事件顺序排列，方框宽度不代表数量。</text>
+<path d="M32 112L848 112" fill="none" stroke="#e3ebf0" stroke-width="2"/>
+<text x="36" y="154" font-size="22" font-weight="700" fill="#102f43" text-anchor="start">崩溃前</text>
+<text x="844" y="154" font-size="21" font-weight="500" fill="#486274" text-anchor="end">写入成功 100 条</text>
+<rect x="35" y="172" width="293" height="88" rx="11" fill="#dcf3ef" stroke="none"/>
+<text x="181.5" y="209" font-size="26" font-weight="700" fill="#087869" text-anchor="middle">1 至 37</text>
+<text x="181.5" y="239" font-size="20" font-weight="550" fill="#087869" text-anchor="middle">已确认</text>
+<rect x="337" y="172" width="183" height="88" rx="11" fill="#fcedd5" stroke="none"/>
+<text x="428.5" y="209" font-size="26" font-weight="700" fill="#985702" text-anchor="middle">38</text>
+<text x="428.5" y="239" font-size="20" font-weight="550" fill="#985702" text-anchor="middle">已读，未确认</text>
+<rect x="529" y="172" width="316" height="88" rx="11" fill="#e5effb" stroke="none"/>
+<text x="687" y="209" font-size="26" font-weight="700" fill="#2e5fa6" text-anchor="middle">39 至 100</text>
+<text x="687" y="239" font-size="20" font-weight="550" fill="#2e5fa6" text-anchor="middle">还没读</text>
+<path d="M332 163L332 273" fill="none" stroke="#087869" stroke-width="2.4" stroke-dasharray="6 5"/>
+<text x="35" y="298" font-size="21" font-weight="650" fill="#087869" text-anchor="start">位点停在 37</text>
+<text x="429" y="298" font-size="21" font-weight="650" fill="#b63b3c" text-anchor="middle">进程终止</text>
+<path d="M35 318L845 318" fill="none" stroke="#e3ebf0" stroke-width="2"/>
+<text x="35" y="355" font-size="22" font-weight="700" fill="#102f43" text-anchor="start">同一目录恢复</text>
+<rect x="35" y="377" width="292" height="94" rx="11" fill="#dcf3ef" stroke="none"/>
+<text x="181" y="415" font-size="23" font-weight="650" fill="#087869" text-anchor="middle">从 38 读到 100</text>
+<text x="181" y="448" font-size="20" font-weight="550" fill="#087869" text-anchor="middle">共 63 条，逐条确认</text>
+<rect x="382" y="377" width="198" height="94" rx="11" fill="#e5effb" stroke="none"/>
+<text x="481" y="415" font-size="23" font-weight="650" fill="#2e5fa6" text-anchor="middle">再次重启</text>
+<text x="481" y="448" font-size="20" font-weight="550" fill="#2e5fa6" text-anchor="middle">204，队列空</text>
+<rect x="634" y="377" width="211" height="94" rx="11" fill="#dcf3ef" stroke="none"/>
+<text x="739.5" y="415" font-size="23" font-weight="650" fill="#087869" text-anchor="middle">追加新消息</text>
+<text x="739.5" y="448" font-size="20" font-weight="550" fill="#087869" text-anchor="middle">得到编号 101</text>
+<path d="M337 423L367 423" fill="none" stroke="#486274" stroke-width="2.7"/>
+<path d="M372 423l-11 -7v14Z" fill="#486274"/>
+<path d="M588 423L620 423" fill="none" stroke="#486274" stroke-width="2.7"/>
+<path d="M625 423l-11 -7v14Z" fill="#486274"/>
+</svg>

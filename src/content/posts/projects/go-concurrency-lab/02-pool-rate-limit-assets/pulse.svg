@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="522" viewBox="0 0 880 522" role="img" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>突发的两秒，排队变成了入口拒绝</title><desc>每个点代表一个约 100 毫秒的采样窗口，按窗口实际时长折算为每秒次数。</desc>
+<rect x="1" y="1" width="878" height="520" rx="21" fill="#fafcfd" stroke="#d5e1e6"/>
+<rect x="32" y="29" width="9" height="29" rx="4" fill="#087869" stroke="none"/>
+<text x="55" y="53" font-size="30" font-weight="700" fill="#102f43" text-anchor="start">突发的两秒，排队变成了入口拒绝</text>
+<text x="843" y="51" font-size="17" font-weight="700" fill="#087869" text-anchor="end" font-family="Menlo, Consolas, monospace">02   /   BURST</text>
+<text x="32" y="91" font-size="21" font-weight="500" fill="#486274" text-anchor="start">每个点代表一个约 100 毫秒的采样窗口，按窗口实际时长折算为每秒次数。</text>
+<path d="M32 112L848 112" fill="none" stroke="#e3ebf0" stroke-width="2"/>
+<path d="M34 152L67 152" fill="none" stroke="#b63b3c" stroke-width="5"/>
+<text x="77" y="160" font-size="21" font-weight="600" fill="#b63b3c" text-anchor="start">不限流的 503</text>
+<path d="M325 152L358 152" fill="none" stroke="#985702" stroke-width="5"/>
+<text x="368" y="160" font-size="21" font-weight="600" fill="#985702" text-anchor="start">限流后的 429</text>
+<path d="M612 152L645 152" fill="none" stroke="#087869" stroke-width="5"/>
+<text x="655" y="160" font-size="21" font-weight="600" fill="#087869" text-anchor="start">限流后的 503</text>
+<rect x="346.333" y="217" width="244.333" height="216" rx="0" fill="#f7e9d4" stroke="none"/>
+<text x="224.167" y="202" font-size="20" font-weight="600" fill="#102f43" text-anchor="middle">1,500 / 秒</text>
+<text x="468.5" y="202" font-size="20" font-weight="600" fill="#102f43" text-anchor="middle">10,000 / 秒</text>
+<text x="712.833" y="202" font-size="20" font-weight="600" fill="#102f43" text-anchor="middle">1,500 / 秒</text>
+<path d="M102 433L835 433" fill="none" stroke="#e3ebf0" stroke-width="1.5"/>
+<text x="89" y="440" font-size="19" font-weight="500" fill="#486274" text-anchor="end">0</text>
+<path d="M102 379L835 379" fill="none" stroke="#e3ebf0" stroke-width="1.5"/>
+<text x="89" y="386" font-size="19" font-weight="500" fill="#486274" text-anchor="end">2,000</text>
+<path d="M102 325L835 325" fill="none" stroke="#e3ebf0" stroke-width="1.5"/>
+<text x="89" y="332" font-size="19" font-weight="500" fill="#486274" text-anchor="end">4,000</text>
+<path d="M102 271L835 271" fill="none" stroke="#e3ebf0" stroke-width="1.5"/>
+<text x="89" y="278" font-size="19" font-weight="500" fill="#486274" text-anchor="end">6,000</text>
+<path d="M102 217L835 217" fill="none" stroke="#e3ebf0" stroke-width="1.5"/>
+<text x="89" y="224" font-size="19" font-weight="500" fill="#486274" text-anchor="end">8,000</text>
+<path d="M102 433L102 440" fill="none" stroke="#486274" stroke-width="2"/>
+<text x="102" y="464" font-size="18" font-weight="500" fill="#486274" text-anchor="middle">0 s</text>
+<path d="M224.167 433L224.167 440" fill="none" stroke="#486274" stroke-width="2"/>
+<text x="224.167" y="464" font-size="18" font-weight="500" fill="#486274" text-anchor="middle">1 s</text>
+<path d="M346.333 433L346.333 440" fill="none" stroke="#486274" stroke-width="2"/>
+<text x="346.333" y="464" font-size="18" font-weight="500" fill="#486274" text-anchor="middle">2 s</text>
+<path d="M468.5 433L468.5 440" fill="none" stroke="#486274" stroke-width="2"/>
+<text x="468.5" y="464" font-size="18" font-weight="500" fill="#486274" text-anchor="middle">3 s</text>
+<path d="M590.667 433L590.667 440" fill="none" stroke="#486274" stroke-width="2"/>
+<text x="590.667" y="464" font-size="18" font-weight="500" fill="#486274" text-anchor="middle">4 s</text>
+<path d="M712.833 433L712.833 440" fill="none" stroke="#486274" stroke-width="2"/>
+<text x="712.833" y="464" font-size="18" font-weight="500" fill="#486274" text-anchor="middle">5 s</text>
+<path d="M835 433L835 440" fill="none" stroke="#486274" stroke-width="2"/>
+<text x="835" y="464" font-size="18" font-weight="500" fill="#486274" text-anchor="middle">6 s</text>
+<path d="M346.333 217L346.333 433" fill="none" stroke="#985702" stroke-width="1.6" stroke-dasharray="5 6"/>
+<path d="M590.667 217L590.667 433" fill="none" stroke="#985702" stroke-width="1.6" stroke-dasharray="5 6"/>
+<polyline points="108.1,433.0 120.3,433.0 132.5,433.0 144.8,433.0 157.0,433.0 169.2,433.0 181.4,433.0 193.6,433.0 205.8,433.0 218.1,433.0 230.3,433.0 242.5,433.0 254.7,433.0 266.9,433.0 279.1,433.0 291.4,433.0 303.6,433.0 315.8,433.0 328.0,433.0 340.2,433.0 352.4,285.9 364.7,258.0 376.9,258.6 389.1,254.8 401.3,255.1 413.5,257.0 425.7,255.6 438.0,258.3 450.2,255.9 462.4,255.1 474.6,256.4 486.8,259.4 499.0,252.9 511.3,256.7 523.5,255.1 535.7,255.1 547.9,254.8 560.1,257.8 572.3,259.1 584.6,252.6 596.8,409.8 609.0,433.0 621.2,433.0 633.4,433.0 645.6,433.0 657.9,433.0 670.1,433.0 682.3,433.0 694.5,433.0 706.7,433.0 718.9,433.0 731.2,433.0 743.4,433.0 755.6,433.0 767.8,433.0 780.0,433.0 792.2,433.0 804.5,433.0 816.7,433.0 828.9,433.0" fill="none" stroke="#b63b3c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="108.1,433.0 120.3,433.0 132.5,433.0 144.8,433.0 157.0,432.5 169.2,433.0 181.4,433.0 193.6,433.0 205.8,433.0 218.1,432.5 230.3,429.8 242.5,433.0 254.7,433.0 266.9,433.0 279.1,432.5 291.4,433.0 303.6,433.0 315.8,433.0 328.0,433.0 340.2,432.5 352.4,258.9 364.7,243.7 376.9,244.5 389.1,240.5 401.3,241.6 413.5,235.1 425.7,246.7 438.0,241.0 450.2,244.0 462.4,244.3 474.6,244.0 486.8,244.0 499.0,244.5 511.3,241.3 523.5,240.8 535.7,242.1 547.9,245.6 560.1,238.9 572.3,237.5 584.6,246.2 596.8,414.4 609.0,432.7 621.2,432.5 633.4,432.5 645.6,433.0 657.9,432.7 670.1,433.0 682.3,433.0 694.5,432.7 706.7,433.0 718.9,432.7 731.2,432.5 743.4,433.0 755.6,432.7 767.8,433.0 780.0,433.0 792.2,433.0 804.5,433.0 816.7,432.2 828.9,433.0" fill="none" stroke="#985702" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="108.1,433.0 120.3,433.0 132.5,433.0 144.8,433.0 157.0,433.0 169.2,433.0 181.4,433.0 193.6,433.0 205.8,433.0 218.1,433.0 230.3,433.0 242.5,433.0 254.7,433.0 266.9,433.0 279.1,433.0 291.4,433.0 303.6,433.0 315.8,433.0 328.0,433.0 340.2,433.0 352.4,433.0 364.7,433.0 376.9,433.0 389.1,433.0 401.3,433.0 413.5,433.0 425.7,433.0 438.0,433.0 450.2,433.0 462.4,433.0 474.6,433.0 486.8,433.0 499.0,433.0 511.3,433.0 523.5,433.0 535.7,433.0 547.9,433.0 560.1,433.0 572.3,433.0 584.6,433.0 596.8,433.0 609.0,433.0 621.2,433.0 633.4,433.0 645.6,433.0 657.9,433.0 670.1,433.0 682.3,433.0 694.5,433.0 706.7,433.0 718.9,433.0 731.2,433.0 743.4,433.0 755.6,433.0 767.8,433.0 780.0,433.0 792.2,433.0 804.5,433.0 816.7,433.0 828.9,433.0" fill="none" stroke="#087869" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="34" y="500" font-size="20" font-weight="500" fill="#486274" text-anchor="start">上方是目标请求速率。曲线取服务端前 6 秒，接近零的线在低谷会重合。</text>
+</svg>

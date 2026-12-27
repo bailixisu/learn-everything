@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="462" viewBox="0 0 880 462" role="img" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>两次都读到 1，第二笔还能扣吗？</title><desc>固定相同的先后顺序，只改变写入条件。数字是每一次更新后的库存。</desc>
+<rect x="1" y="1" width="878" height="460" rx="21" fill="#fafcfd" stroke="#d5e1e6"/>
+<rect x="32" y="29" width="9" height="29" rx="4" fill="#087869" stroke="none"/>
+<text x="55" y="53" font-size="30" font-weight="700" fill="#102f43" text-anchor="start">两次都读到 1，第二笔还能扣吗？</text>
+<text x="843" y="51" font-size="17" font-weight="700" fill="#087869" text-anchor="end" font-family="Menlo, Consolas, monospace">03   /   STOCK</text>
+<text x="32" y="91" font-size="21" font-weight="500" fill="#486274" text-anchor="start">固定相同的先后顺序，只改变写入条件。数字是每一次更新后的库存。</text>
+<path d="M32 112L848 112" fill="none" stroke="#e3ebf0" stroke-width="2"/>
+<rect x="35" y="135" width="807" height="57" rx="10" fill="#e5effb" stroke="none"/>
+<text x="438.5" y="170.5" font-size="24" font-weight="600" fill="#2e5fa6" text-anchor="middle">初始库存 1    ·    A 读到 1    ·    B 也读到 1</text>
+<text x="36" y="255" font-size="22" font-weight="700" fill="#b63b3c" text-anchor="start">只按商品 ID 扣减</text>
+<rect x="287" y="219" width="204" height="60" rx="10" fill="#e3ebf0" stroke="none"/>
+<text x="389" y="256" font-size="23" font-weight="600" fill="#102f43" text-anchor="middle">A 写入  0</text>
+<path d="M505 248L552 248" fill="none" stroke="#486274" stroke-width="2.7"/>
+<path d="M557 248l-11 -7v14Z" fill="#486274"/>
+<rect x="572" y="219" width="272" height="60" rx="10" fill="#fae5e2" stroke="none"/>
+<text x="708" y="256" font-size="23" font-weight="600" fill="#b63b3c" text-anchor="middle">B 写入  −1</text>
+<text x="708" y="307" font-size="20" font-weight="550" fill="#b63b3c" text-anchor="middle">影响 1 行，超卖</text>
+<text x="36" y="375" font-size="22" font-weight="700" fill="#087869" text-anchor="start">再检查 qty &gt; 0</text>
+<rect x="287" y="339" width="204" height="60" rx="10" fill="#e3ebf0" stroke="none"/>
+<text x="389" y="376" font-size="23" font-weight="600" fill="#102f43" text-anchor="middle">A 写入  0</text>
+<path d="M505 368L552 368" fill="none" stroke="#486274" stroke-width="2.7"/>
+<path d="M557 368l-11 -7v14Z" fill="#486274"/>
+<rect x="572" y="339" width="272" height="60" rx="10" fill="#dcf3ef" stroke="none"/>
+<text x="708" y="376" font-size="23" font-weight="600" fill="#087869" text-anchor="middle">B 保持  0</text>
+<text x="708" y="427" font-size="20" font-weight="550" fill="#087869" text-anchor="middle">影响 0 行，售罄</text>
+<path d="M34 326L842 326" fill="none" stroke="#e3ebf0" stroke-width="2"/>
+</svg>

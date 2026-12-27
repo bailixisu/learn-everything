@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="460" viewBox="0 0 880 460" role="img" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>每 100 个响应，多少真正成功？</title><desc>同一台机器，16 条数据库连接，每组约 6 秒。条形宽度按本组响应占比计算。</desc>
+<rect x="1" y="1" width="878" height="458" rx="21" fill="#fafcfd" stroke="#d5e1e6"/>
+<rect x="32" y="29" width="9" height="29" rx="4" fill="#087869" stroke="none"/>
+<text x="55" y="53" font-size="30" font-weight="700" fill="#102f43" text-anchor="start">每 100 个响应，多少真正成功？</text>
+<text x="843" y="51" font-size="17" font-weight="700" fill="#087869" text-anchor="end" font-family="Menlo, Consolas, monospace">02   /   POOL</text>
+<text x="32" y="91" font-size="21" font-weight="500" fill="#486274" text-anchor="start">同一台机器，16 条数据库连接，每组约 6 秒。条形宽度按本组响应占比计算。</text>
+<path d="M32 112L848 112" fill="none" stroke="#e3ebf0" stroke-width="2"/>
+<rect x="35" y="137" width="19" height="19" rx="4" fill="#087869" stroke="none"/>
+<text x="64" y="155" font-size="22" font-weight="600" fill="#102f43" text-anchor="start">200  完成</text>
+<rect x="288" y="137" width="19" height="19" rx="4" fill="#985702" stroke="none"/>
+<text x="317" y="155" font-size="22" font-weight="600" fill="#102f43" text-anchor="start">429  入口拒绝</text>
+<rect x="591" y="137" width="19" height="19" rx="4" fill="#b63b3c" stroke="none"/>
+<text x="620" y="155" font-size="22" font-weight="600" fill="#102f43" text-anchor="start">503  等连接超时</text>
+<text x="35" y="203" font-size="22" font-weight="650" fill="#102f43" text-anchor="start">不限流</text>
+<text x="845" y="203" font-size="20" font-weight="500" fill="#486274" text-anchor="end">60,973 个响应</text>
+<rect x="35" y="217" width="278.205" height="57" rx="0" fill="#087869" stroke="none"/>
+<text x="174.103" y="254" font-size="26" font-weight="700" fill="white" text-anchor="middle">34.35%</text>
+<rect x="313.205" y="217" width="531.795" height="57" rx="0" fill="#b63b3c" stroke="none"/>
+<text x="579.103" y="254" font-size="26" font-weight="700" fill="white" text-anchor="middle">65.65%</text>
+<text x="35" y="321" font-size="22" font-weight="650" fill="#102f43" text-anchor="start">限额 3,000 / 秒</text>
+<text x="845" y="321" font-size="20" font-weight="500" fill="#486274" text-anchor="end">60,074 个响应</text>
+<rect x="35" y="335" width="242.04" height="57" rx="0" fill="#087869" stroke="none"/>
+<text x="156.02" y="372" font-size="26" font-weight="700" fill="white" text-anchor="middle">29.88%</text>
+<rect x="277.04" y="335" width="567.947" height="57" rx="0" fill="#985702" stroke="none"/>
+<text x="561.013" y="372" font-size="26" font-weight="700" fill="white" text-anchor="middle">70.12%</text>
+<rect x="844.987" y="335" width="0.0134834" height="57" rx="0" fill="#b63b3c" stroke="none"/>
+<text x="35" y="432" font-size="21" font-weight="500" fill="#486274" text-anchor="start">限流组还有 1 次 503，占 0.0017%，小于图上的一个像素。</text>
+</svg>

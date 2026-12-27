@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="475" viewBox="0 0 880 475" role="img" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>多开七条连接，尾延迟怎么变了？</title><desc>逐条追加并同步，目标每秒 1,500 次。条长表示三轮中位数，圆点是各轮结果。</desc>
+<rect x="1" y="1" width="878" height="473" rx="21" fill="#fafcfd" stroke="#d5e1e6"/>
+<rect x="32" y="29" width="9" height="29" rx="4" fill="#087869" stroke="none"/>
+<text x="55" y="53" font-size="30" font-weight="700" fill="#102f43" text-anchor="start">多开七条连接，尾延迟怎么变了？</text>
+<text x="843" y="51" font-size="17" font-weight="700" fill="#087869" text-anchor="end" font-family="Menlo, Consolas, monospace">04   /   WAL</text>
+<text x="32" y="91" font-size="21" font-weight="500" fill="#486274" text-anchor="start">逐条追加并同步，目标每秒 1,500 次。条长表示三轮中位数，圆点是各轮结果。</text>
+<path d="M32 112L848 112" fill="none" stroke="#e3ebf0" stroke-width="2"/>
+<text x="35" y="162" font-size="24" font-weight="650" fill="#102f43" text-anchor="start">每秒成功写入</text>
+<text x="413" y="162" font-size="19" font-weight="500" fill="#486274" text-anchor="end">条 / 秒</text>
+<text x="35" y="210" font-size="21" font-weight="550" fill="#102f43" text-anchor="start">1 条连接</text>
+<text x="412" y="210" font-size="25" font-weight="700" fill="#2e5fa6" text-anchor="end">237.8</text>
+<rect x="35" y="227" width="377" height="27" rx="6" fill="#e3ebf0" stroke="none"/>
+<rect x="35" y="227" width="320.181" height="27" rx="6" fill="#2e5fa6" stroke="none"/>
+<circle cx="282.07" cy="232.5" r="6.7" fill="white"/>
+<circle cx="282.07" cy="232.5" r="4.4" fill="#102f43"/>
+<circle cx="371.742" cy="240.5" r="6.7" fill="white"/>
+<circle cx="371.742" cy="240.5" r="4.4" fill="#102f43"/>
+<circle cx="355.181" cy="248.5" r="6.7" fill="white"/>
+<circle cx="355.181" cy="248.5" r="4.4" fill="#102f43"/>
+<text x="35" y="316" font-size="21" font-weight="550" fill="#102f43" text-anchor="start">8 条连接</text>
+<text x="412" y="316" font-size="25" font-weight="700" fill="#087869" text-anchor="end">234.3</text>
+<rect x="35" y="333" width="377" height="27" rx="6" fill="#e3ebf0" stroke="none"/>
+<rect x="35" y="333" width="315.468" height="27" rx="6" fill="#087869" stroke="none"/>
+<circle cx="364.202" cy="338.5" r="6.7" fill="white"/>
+<circle cx="364.202" cy="338.5" r="4.4" fill="#102f43"/>
+<circle cx="340.235" cy="346.5" r="6.7" fill="white"/>
+<circle cx="340.235" cy="346.5" r="4.4" fill="#102f43"/>
+<circle cx="350.468" cy="354.5" r="6.7" fill="white"/>
+<circle cx="350.468" cy="354.5" r="4.4" fill="#102f43"/>
+<path d="M35 382L412 382" fill="none" stroke="#e3ebf0" stroke-width="1.7"/>
+<text x="35" y="408" font-size="18" font-weight="500" fill="#486274" text-anchor="start">0</text>
+<text x="412" y="408" font-size="18" font-weight="500" fill="#486274" text-anchor="end">280</text>
+<text x="460" y="162" font-size="24" font-weight="650" fill="#102f43" text-anchor="start">客户端 P99</text>
+<text x="838" y="162" font-size="19" font-weight="500" fill="#486274" text-anchor="end">毫秒</text>
+<text x="460" y="210" font-size="21" font-weight="550" fill="#102f43" text-anchor="start">1 条连接</text>
+<text x="837" y="210" font-size="25" font-weight="700" fill="#2e5fa6" text-anchor="end">11.148</text>
+<rect x="460" y="227" width="377" height="27" rx="6" fill="#e3ebf0" stroke="none"/>
+<rect x="460" y="227" width="61.8058" height="27" rx="6" fill="#2e5fa6" stroke="none"/>
+<circle cx="541.948" cy="232.5" r="6.7" fill="white"/>
+<circle cx="541.948" cy="232.5" r="4.4" fill="#102f43"/>
+<circle cx="510.684" cy="240.5" r="6.7" fill="white"/>
+<circle cx="510.684" cy="240.5" r="4.4" fill="#102f43"/>
+<circle cx="521.806" cy="248.5" r="6.7" fill="white"/>
+<circle cx="521.806" cy="248.5" r="4.4" fill="#102f43"/>
+<text x="460" y="316" font-size="21" font-weight="550" fill="#102f43" text-anchor="start">8 条连接</text>
+<text x="837" y="316" font-size="25" font-weight="700" fill="#087869" text-anchor="end">60.872</text>
+<rect x="460" y="333" width="377" height="27" rx="6" fill="#e3ebf0" stroke="none"/>
+<rect x="460" y="333" width="337.482" height="27" rx="6" fill="#087869" stroke="none"/>
+<circle cx="797.482" cy="338.5" r="6.7" fill="white"/>
+<circle cx="797.482" cy="338.5" r="4.4" fill="#102f43"/>
+<circle cx="796.406" cy="346.5" r="6.7" fill="white"/>
+<circle cx="796.406" cy="346.5" r="4.4" fill="#102f43"/>
+<circle cx="806.518" cy="354.5" r="6.7" fill="white"/>
+<circle cx="806.518" cy="354.5" r="4.4" fill="#102f43"/>
+<path d="M460 382L837 382" fill="none" stroke="#e3ebf0" stroke-width="1.7"/>
+<text x="460" y="408" font-size="18" font-weight="500" fill="#486274" text-anchor="start">0</text>
+<text x="837" y="408" font-size="18" font-weight="500" fill="#486274" text-anchor="end">68</text>
+<path d="M435 138L435 405" fill="none" stroke="#e3ebf0" stroke-width="2"/>
+<text x="35" y="451" font-size="20" font-weight="500" fill="#486274" text-anchor="start">8 条连接时，三轮 P99 都超过 60 毫秒。两图单位不同，请在各自图内比较。</text>
+</svg>
