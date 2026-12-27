@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="492" viewBox="0 0 760 492" font-family="Arial, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"><title>MMoE   /   专家共用，门控各自学习</title><desc>门控配比同时影响前向混合和反向梯度。</desc><rect width="760" height="492" rx="22" fill="#f5f8fc"/><defs>
+<marker id="a0" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L10 5 0 10Z" fill="#66849b"/></marker>
+<marker id="a1" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L10 5 0 10Z" fill="#c6501b"/></marker>
+</defs>
+<text x="24" y="42" font-size="23" fill="#c6501b" font-weight="600" text-anchor="start">03</text>
+<text x="74" y="42" font-size="24" fill="#16324a" font-weight="600" text-anchor="start">MMoE   /   专家共用，门控各自学习</text>
+<rect x="34.0" y="68" width="692" height="50" rx="13" fill="#ffffff" stroke="#c3d2df" stroke-width="1.5"/>
+<text x="380" y="99" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">输入 x    ·    专家和两个门控都读取 x</text>
+<path d="M202 120 L202 151" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M558 120 L558 151" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="52.0" y="154" width="300" height="76" rx="13" fill="#e3edff" stroke="#99b9ee" stroke-width="1.5"/>
+<text x="202" y="185" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">共享专家 1</text>
+<text x="202" y="213" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">输出 h₁</text>
+<rect x="408.0" y="154" width="300" height="76" rx="13" fill="#e3edff" stroke="#99b9ee" stroke-width="1.5"/>
+<text x="558" y="185" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">共享专家 2</text>
+<text x="558" y="213" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">输出 h₂</text>
+<path d="M160 232 L160 303" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M600 232 L600 303" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M265 232 L490 303" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M490 232 L265 303" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="39.0" y="306" width="326" height="76" rx="13" fill="#def4ed" stroke="#81c9b9" stroke-width="1.5"/>
+<text x="202" y="337" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">点击门控  →  点击头</text>
+<text x="202" y="365" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">0.7 h₁  +  0.3 h₂</text>
+<rect x="395.0" y="306" width="326" height="76" rx="13" fill="#ffecd9" stroke="#f2ae70" stroke-width="1.5"/>
+<text x="558" y="337" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">观看门控  →  观看头</text>
+<text x="558" y="365" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">0.1 h₁  +  0.9 h₂</text>
+<text x="380" y="422" font-size="18" fill="#47627a" font-weight="400" text-anchor="middle">反向传播示例    /    两个混合向量的同一维分别收到 +1 和 −1</text>
+<text x="380" y="460" font-size="21" fill="#16324a" font-weight="600" text-anchor="middle">专家 1 得到 +0.6                       专家 2 得到 −0.6</text></svg>

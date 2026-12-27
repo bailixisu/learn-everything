@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="558" viewBox="0 0 760 558" font-family="Arial, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"><title>一次刷新，哪些计算可以复用？</title><desc>历史分别进入用户塔和 DIN，后者按候选重算系数。</desc><rect width="760" height="558" rx="22" fill="#f5f8fc"/><defs>
+<marker id="a0" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L10 5 0 10Z" fill="#66849b"/></marker>
+<marker id="a1" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L10 5 0 10Z" fill="#c6501b"/></marker>
+</defs>
+<text x="24" y="42" font-size="23" fill="#c6501b" font-weight="600" text-anchor="start">02</text>
+<text x="74" y="42" font-size="24" fill="#16324a" font-weight="600" text-anchor="start">一次刷新，哪些计算可以复用？</text>
+<rect x="30.0" y="72" width="320" height="76" rx="13" fill="#e3edff" stroke="#99b9ee" stroke-width="1.5"/>
+<text x="190" y="103" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">提前计算  ·  视频塔</text>
+<text x="190" y="131" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">视频特征 → 向量索引</text>
+<rect x="410.0" y="72" width="320" height="76" rx="13" fill="#def4ed" stroke="#81c9b9" stroke-width="1.5"/>
+<text x="570" y="103" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">在线读取  ·  20 段历史</text>
+<text x="570" y="131" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">行为向量、画像与场景</text>
+<path d="M570 151 L570 188" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="438.0" y="190" width="264" height="50" rx="13" fill="#def4ed" stroke="#81c9b9" stroke-width="1.5"/>
+<text x="570" y="221" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">用户塔  →  查询向量</text>
+<path d="M435 215 L334 215" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M190 150 L190 188" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="50.0" y="190" width="280" height="50" rx="13" fill="#e3edff" stroke="#99b9ee" stroke-width="1.5"/>
+<text x="190" y="221" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">向量检索  →  召回候选</text>
+<path d="M190 242 L190 280" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="50.0" y="282" width="280" height="50" rx="13" fill="#e3edff" stroke="#99b9ee" stroke-width="1.5"/>
+<text x="190" y="313" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">粗排  →  保留 50 条</text>
+<path d="M190 333 L190 374" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M714 149 V310 H571 V374" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<text x="563" y="297" font-size="18" fill="#47627a" font-weight="400" text-anchor="middle">复用原始行为向量</text>
+<rect x="35.0" y="377" width="690" height="76" rx="13" fill="#ffecd9" stroke="#f2ae70" stroke-width="1.5"/>
+<text x="380" y="408" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">DIN 局部激活网络  ·  50 × 20 个匹配系数</text>
+<text x="380" y="436" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">对每条候选单独加权汇总历史，得到 50 份兴趣表示</text>
+<path d="M380 455 L380 484" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="35.0" y="486" width="690" height="50" rx="13" fill="#def4ed" stroke="#81c9b9" stroke-width="1.5"/>
+<text x="380" y="517" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">拼接候选、画像与场景  →  预测头  →  每条候选的分数</text></svg>

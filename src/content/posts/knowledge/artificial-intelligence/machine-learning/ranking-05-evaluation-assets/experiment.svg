@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="453" viewBox="0 0 760 453" font-family="Arial, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"><title>同一次换位，离线与线上各能回答什么？</title><desc>离线对比固定候选，线上比较两组用户的实际体验。</desc><rect width="760" height="453" rx="22" fill="#f5f8fc"/><defs>
+<marker id="a0" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L10 5 0 10Z" fill="#66849b"/></marker>
+<marker id="a1" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L10 5 0 10Z" fill="#c6501b"/></marker>
+</defs>
+<text x="24" y="42" font-size="23" fill="#c6501b" font-weight="600" text-anchor="start">05</text>
+<text x="74" y="42" font-size="24" fill="#16324a" font-weight="600" text-anchor="start">同一次换位，离线与线上各能回答什么？</text>
+<rect x="30.5" y="75" width="335" height="76" rx="13" fill="#e3edff" stroke="#99b9ee" stroke-width="1.5"/>
+<text x="198" y="106" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">离线  ·  固定候选</text>
+<text x="198" y="134" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">使用独立的相关性标注</text>
+<path d="M198 153 L198 193" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="394.5" y="75" width="335" height="76" rx="13" fill="#def4ed" stroke="#81c9b9" stroke-width="1.5"/>
+<text x="562" y="106" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">线上  ·  按用户随机分组</text>
+<text x="562" y="134" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">只改变重排策略</text>
+<path d="M562 153 L562 193" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="30.5" y="196" width="335" height="76" rx="13" fill="#e3edff" stroke="#99b9ee" stroke-width="1.5"/>
+<text x="198" y="227" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">原顺序  →  MMR</text>
+<text x="198" y="255" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">E H F J     →     E F H J</text>
+<rect x="394.5" y="196" width="335" height="76" rx="13" fill="#def4ed" stroke="#81c9b9" stroke-width="1.5"/>
+<text x="562" y="227" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">对照组  /  实验组</text>
+<text x="562" y="255" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">原顺序     /     MMR</text>
+<path d="M198 274 L198 311" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M562 274 L562 311" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="30.5" y="313" width="335" height="76" rx="13" fill="#ffecd9" stroke="#f2ae70" stroke-width="1.5"/>
+<text x="198" y="344" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">前两位的 NDCG</text>
+<text x="198" y="372" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">1.000 → 0.852    主题 1 → 2</text>
+<rect x="394.5" y="313" width="335" height="76" rx="13" fill="#ffecd9" stroke="#f2ae70" stroke-width="1.5"/>
+<text x="562" y="344" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">人均长看次数</text>
+<text x="562" y="372" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">含零次用户，检查延迟与负反馈</text>
+<text x="380" y="427" font-size="18" fill="#47627a" font-weight="400" text-anchor="middle">离线只验证名次变化的后果，实际行为要靠新流量检验。</text></svg>

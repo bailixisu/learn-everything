@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="423" viewBox="0 0 760 423" font-family="Arial, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"><title>同一次曝光，可以怎样训练？</title><desc>预测时只能使用过去，训练时才引入曝光后的反馈。</desc><rect width="760" height="423" rx="22" fill="#f5f8fc"/><defs>
+<marker id="a0" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L10 5 0 10Z" fill="#66849b"/></marker>
+<marker id="a1" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L10 5 0 10Z" fill="#c6501b"/></marker>
+</defs>
+<text x="24" y="42" font-size="23" fill="#c6501b" font-weight="600" text-anchor="start">01</text>
+<text x="74" y="42" font-size="24" fill="#16324a" font-weight="600" text-anchor="start">同一次曝光，可以怎样训练？</text>
+<rect x="35.0" y="71" width="202" height="76" rx="13" fill="#e3edff" stroke="#99b9ee" stroke-width="1.5"/>
+<text x="136" y="102" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">刷新之前</text>
+<text x="136" y="130" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">历史 A、B、C</text>
+<rect x="279.0" y="71" width="202" height="76" rx="13" fill="#ffffff" stroke="#c3d2df" stroke-width="1.5"/>
+<text x="380" y="102" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">本次打分</text>
+<text x="380" y="130" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">D、E、F、H</text>
+<rect x="523.0" y="71" width="202" height="76" rx="13" fill="#def4ed" stroke="#81c9b9" stroke-width="1.5"/>
+<text x="624" y="102" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">反馈成熟后</text>
+<text x="624" y="130" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">看满 10 秒了吗？</text>
+<path d="M239 109 L276 109" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M483 109 L520 109" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M624 149 L624 176" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="34.0" y="179" width="692" height="76" rx="13" fill="#def4ed" stroke="#81c9b9" stroke-width="1.5"/>
+<text x="380" y="210" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">只纳入可见曝光     D = 0     E = 1     F = 0</text>
+<text x="380" y="238" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">未曝光的 H 不参与损失</text>
+<path d="M136 257 L136 301" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="26.0" y="304" width="220" height="76" rx="13" fill="#e3edff" stroke="#99b9ee" stroke-width="1.5"/>
+<text x="136" y="335" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">逐点  /  BCE</text>
+<text x="136" y="363" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">逐条预测 0、1、0</text>
+<path d="M380 257 L380 301" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="270.0" y="304" width="220" height="76" rx="13" fill="#efe9fc" stroke="#bfa9ed" stroke-width="1.5"/>
+<text x="380" y="335" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">成对  /  RankNet</text>
+<text x="380" y="363" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">E 优于 D，E 优于 F</text>
+<path d="M624 257 L624 301" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="514.0" y="304" width="220" height="76" rx="13" fill="#ffecd9" stroke="#f2ae70" stroke-width="1.5"/>
+<text x="624" y="335" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">列表  /  Softmax</text>
+<text x="624" y="363" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">给 E 更高的列表占比</text></svg>

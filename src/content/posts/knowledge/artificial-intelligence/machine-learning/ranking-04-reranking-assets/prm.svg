@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="540" viewBox="0 0 760 540" font-family="Arial, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"><title>PRM   /   两个 Softmax，分别在哪个方向计算？</title><desc>注意力权重决定如何读取信息，与下方的输出分数是两组独立的示例。</desc><rect width="760" height="540" rx="22" fill="#f5f8fc"/><defs>
+<marker id="a0" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L10 5 0 10Z" fill="#66849b"/></marker>
+<marker id="a1" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L10 5 0 10Z" fill="#c6501b"/></marker>
+</defs>
+<text x="24" y="42" font-size="23" fill="#c6501b" font-weight="600" text-anchor="start">04</text>
+<text x="74" y="42" font-size="24" fill="#16324a" font-weight="600" text-anchor="start">PRM   /   两个 Softmax，分别在哪个方向计算？</text>
+<rect x="35.0" y="70" width="690" height="50" rx="13" fill="#e3edff" stroke="#99b9ee" stroke-width="1.5"/>
+<text x="380" y="101" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">逐条拼接个性化向量和候选特征，加入原始名次后投影</text>
+<path d="M380 122 L380 151" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="35" y="153" width="690" height="158" rx="13" fill="#def4ed" stroke="#81c9b9" stroke-width="1.5"/>
+<text x="380" y="185" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">自注意力  ·  以 H 为查询，沿候选维度归一化</text>
+<rect x="64.0" y="210" width="142" height="76" rx="13" fill="#ffffff" stroke="#c3d2df" stroke-width="1.5"/>
+<text x="135" y="241" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">E</text>
+<text x="135" y="269" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">0.55</text>
+<rect x="227.0" y="210" width="142" height="76" rx="13" fill="#ffffff" stroke="#c3d2df" stroke-width="1.5"/>
+<text x="298" y="241" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">H</text>
+<text x="298" y="269" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">0.30</text>
+<rect x="390.0" y="210" width="142" height="76" rx="13" fill="#ffffff" stroke="#c3d2df" stroke-width="1.5"/>
+<text x="461" y="241" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">F</text>
+<text x="461" y="269" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">0.10</text>
+<rect x="553.0" y="210" width="142" height="76" rx="13" fill="#ffffff" stroke="#c3d2df" stroke-width="1.5"/>
+<text x="624" y="241" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">J</text>
+<text x="624" y="269" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">0.05</text>
+<path d="M380 313 L380 345" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="35.0" y="347" width="690" height="50" rx="13" fill="#ffffff" stroke="#c3d2df" stroke-width="1.5"/>
+<text x="380" y="378" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">加权读取 V  →  多头合并与前馈网络  →  每条一个分数</text>
+<path d="M380 399 L380 431" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="35.0" y="434" width="690" height="76" rx="13" fill="#ffecd9" stroke="#f2ae70" stroke-width="1.5"/>
+<text x="380" y="465" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">列表 Softmax  ·  归一化四个输出分数</text>
+<text x="380" y="493" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">E  0.40          H  0.22          F  0.28          J  0.10</text></svg>

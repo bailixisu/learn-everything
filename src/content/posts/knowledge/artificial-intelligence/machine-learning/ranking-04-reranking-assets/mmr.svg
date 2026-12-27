@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="406" viewBox="0 0 760 406" font-family="Arial, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"><title>MMR   /   每选一条，就更新一次重复惩罚</title><desc>F 入选后 J 受到更强的惩罚，H 赢得第三位。</desc><rect width="760" height="406" rx="22" fill="#f5f8fc"/><defs>
+<marker id="a0" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L10 5 0 10Z" fill="#66849b"/></marker>
+<marker id="a1" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L10 5 0 10Z" fill="#c6501b"/></marker>
+</defs>
+<text x="24" y="42" font-size="23" fill="#c6501b" font-weight="600" text-anchor="start">04</text>
+<text x="74" y="42" font-size="24" fill="#16324a" font-weight="600" text-anchor="start">MMR   /   每选一条，就更新一次重复惩罚</text>
+<rect x="31.0" y="71" width="210" height="76" rx="13" fill="#e3edff" stroke="#99b9ee" stroke-width="1.5"/>
+<text x="136" y="102" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">第 1 位</text>
+<text x="136" y="130" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">按精排分选 E</text>
+<rect x="275.0" y="71" width="210" height="76" rx="13" fill="#def4ed" stroke="#81c9b9" stroke-width="1.5"/>
+<text x="380" y="102" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">第 2 位</text>
+<text x="380" y="130" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">与 E 比较</text>
+<rect x="519.0" y="71" width="210" height="76" rx="13" fill="#ffecd9" stroke="#f2ae70" stroke-width="1.5"/>
+<text x="624" y="102" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">第 3 位</text>
+<text x="624" y="130" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">与 E、F 比较</text>
+<path d="M242 110 L272 110" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M486 110 L516 110" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="42" y="157" width="188" height="36" rx="13" fill="#ffecd9" stroke="#f2ae70" stroke-width="1.5"/>
+<text x="136" y="181" font-size="19" fill="#c6501b" font-weight="600" text-anchor="middle">E     0.920</text>
+<text x="136" y="224" font-size="19" fill="#16324a" font-weight="400" text-anchor="middle">H     0.890</text>
+<text x="136" y="267" font-size="19" fill="#16324a" font-weight="400" text-anchor="middle">F     0.800</text>
+<text x="136" y="310" font-size="19" fill="#16324a" font-weight="400" text-anchor="middle">J     0.760</text>
+<text x="380" y="181" font-size="19" fill="#16324a" font-weight="400" text-anchor="middle">已选 E</text>
+<text x="380" y="224" font-size="19" fill="#16324a" font-weight="400" text-anchor="middle">H     0.522</text>
+<rect x="286" y="243" width="188" height="36" rx="13" fill="#ffecd9" stroke="#f2ae70" stroke-width="1.5"/>
+<text x="380" y="267" font-size="19" fill="#c6501b" font-weight="600" text-anchor="middle">F     0.620</text>
+<text x="380" y="310" font-size="19" fill="#16324a" font-weight="400" text-anchor="middle">J     0.572</text>
+<text x="624" y="181" font-size="19" fill="#16324a" font-weight="400" text-anchor="middle">已选 E、F</text>
+<rect x="530" y="200" width="188" height="36" rx="13" fill="#ffecd9" stroke="#f2ae70" stroke-width="1.5"/>
+<text x="624" y="224" font-size="19" fill="#c6501b" font-weight="600" text-anchor="middle">H     0.522</text>
+<text x="624" y="267" font-size="19" fill="#16324a" font-weight="400" text-anchor="middle">J     0.436</text>
+<text x="624" y="310" font-size="19" fill="#16324a" font-weight="400" text-anchor="middle">余下 J</text>
+<text x="380" y="378" font-size="22" fill="#16324a" font-weight="600" text-anchor="middle">最终顺序     E    →    F    →    H    →    J</text></svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="556" viewBox="0 0 760 556" font-family="Arial, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"><title>两层 PLE   /   专属信息怎样跨层共享？</title><desc>橙色路径从第一层点击专家经共享门控进入第二层共享专家，再到观看门控。</desc><rect width="760" height="556" rx="22" fill="#f5f8fc"/><defs>
+<marker id="a0" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L10 5 0 10Z" fill="#66849b"/></marker>
+<marker id="a1" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L10 5 0 10Z" fill="#c6501b"/></marker>
+</defs>
+<text x="24" y="42" font-size="23" fill="#c6501b" font-weight="600" text-anchor="start">03</text>
+<text x="74" y="42" font-size="24" fill="#16324a" font-weight="600" text-anchor="start">两层 PLE   /   专属信息怎样跨层共享？</text>
+<rect x="33.5" y="81" width="205" height="50" rx="13" fill="#e3edff" stroke="#99b9ee" stroke-width="1.5"/>
+<text x="136" y="112" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">点击专家 A1</text>
+<rect x="277.5" y="81" width="205" height="50" rx="13" fill="#def4ed" stroke="#81c9b9" stroke-width="1.5"/>
+<text x="380" y="112" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">共享专家 S1</text>
+<rect x="521.5" y="81" width="205" height="50" rx="13" fill="#efe9fc" stroke="#bfa9ed" stroke-width="1.5"/>
+<text x="624" y="112" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">观看专家 B1</text>
+<path d="M136 133 L136 218" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M350 133 L200 218" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M380 133 L380 218" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M410 133 L560 218" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M624 133 L624 218" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M580 133 L440 218" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M180 133 L320 218" fill="none" stroke="#c6501b" stroke-width="3" marker-end="url(#a1)"/>
+<rect x="31.5" y="221" width="209" height="76" rx="13" fill="#e3edff" stroke="#99b9ee" stroke-width="1.5"/>
+<text x="136" y="252" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">点击门控</text>
+<text x="136" y="280" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">A1 + S1</text>
+<path d="M136 299 L136 343" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="275.5" y="221" width="209" height="76" rx="13" fill="#ffecd9" stroke="#f2ae70" stroke-width="1.5"/>
+<text x="380" y="252" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">共享门控</text>
+<text x="380" y="280" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">A1 + S1 + B1</text>
+<path d="M380 299 L380 343" fill="none" stroke="#c6501b" stroke-width="3" marker-end="url(#a1)"/>
+<rect x="519.5" y="221" width="209" height="76" rx="13" fill="#efe9fc" stroke="#bfa9ed" stroke-width="1.5"/>
+<text x="624" y="252" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">观看门控</text>
+<text x="624" y="280" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">S1 + B1</text>
+<path d="M624 299 L624 343" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="33.5" y="345" width="205" height="50" rx="13" fill="#e3edff" stroke="#99b9ee" stroke-width="1.5"/>
+<text x="136" y="376" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">点击专家 A2</text>
+<rect x="277.5" y="345" width="205" height="50" rx="13" fill="#ffecd9" stroke="#f2ae70" stroke-width="1.5"/>
+<text x="380" y="376" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">共享专家 S2</text>
+<rect x="521.5" y="345" width="205" height="50" rx="13" fill="#efe9fc" stroke="#bfa9ed" stroke-width="1.5"/>
+<text x="624" y="376" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">观看专家 B2</text>
+<path d="M136 397 L160 450" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M345 397 L258 450" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M624 397 L600 450" fill="none" stroke="#66849b" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M415 397 L502 450" fill="none" stroke="#c6501b" stroke-width="3" marker-end="url(#a1)"/>
+<rect x="55.5" y="452" width="305" height="50" rx="13" fill="#e3edff" stroke="#99b9ee" stroke-width="1.5"/>
+<text x="208" y="483" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">点击门控  →  点击预测</text>
+<rect x="399.5" y="452" width="305" height="50" rx="13" fill="#ffecd9" stroke="#f2ae70" stroke-width="1.5"/>
+<text x="552" y="483" font-size="20" fill="#16324a" font-weight="600" text-anchor="middle">观看门控  →  观看预测</text>
+<text x="380" y="536" font-size="17" fill="#47627a" font-weight="400" text-anchor="middle">加号表示可参与混合的专家，具体配比由门控学习。</text></svg>
